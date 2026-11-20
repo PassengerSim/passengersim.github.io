@@ -1,0 +1,63 @@
+﻿.. rst-class:: page_title_prefix
+
+    passengersim.
+
+callbacks
+=========
+
+.. automodule:: passengersim.callbacks
+   :no-members:
+
+
+
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree: .
+   :recursive:
+
+   base
+   bid_price_detail
+   booking_detail
+   builtins
+   combine
+   configured
+   registration
+
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree: .
+   :template: autosummary/class.rst
+
+   CallbackData
+   CallbackMixin
+
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree: .
+
+   register_callback
+   register_callback_factory
+   register_combiner
+   register_tracer
+   register_tracer_factory
+   register_begin_sample_callback
+   register_daily_callback
+   register_end_sample_callback
+   register_finalize_sample_callback
+   register_initialize_sample_callback
+
+
+
+
+

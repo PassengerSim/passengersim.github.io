@@ -1,0 +1,57 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.2
+kernelspec:
+  display_name: pax (3.12.13)
+  language: python
+  name: python3
+---
+
+# Cabins
+
+An aircraft can be nearly full in one cabin and have plenty of empty seats in another. Looking at
+cabins separately helps you see differences that disappear in the carrier-wide average.
+
+You can read about the underlying data and how to collect it in
+[Cabins](../summary-tables/cabins.md).
+
+```{code-cell} ipython3
+---
+tags: [remove-cell]
+---
+import altair as alt
+import passengersim as pax
+
+# Keep all observations available when a figure contains more than 5,000 rows.
+alt.data_transformers.disable_max_rows()
+summary = pax.demo_result("europa/upe")
+contrast = pax.demo_result({"europa": "europa", "europa/upe": "europa/upe"})
+baseline = contrast["europa"]
+alternative = contrast["europa/upe"]
+```
+
+## Cabin Load Factors
+
+The Europa demos have one cabin, `Y`, so this example produces a single cabin panel. With a
+multicabin network, the same method adds a panel for each cabin in your results.
+
+This chart shows load factors for each carrier and cabin. It is useful when you want to check
+whether one cabin is filling up while another still has room.
+
+The values come from the `cabins` table. Use `raw_df=True` if you want to inspect the data behind
+the chart.
+
+For one run, call
+[`fig_cabin_load_factors`](passengersim.summaries.SimulationTables.fig_cabin_load_factors) on a
+single [`SimulationTables`](passengersim.summaries.SimulationTables) object:
+
+```{code-cell} ipython3
+summary.fig_cabin_load_factors()
+```
+
+To compare scenarios, make this chart once for each result. There isn’t a combined comparison method
+for this figure.

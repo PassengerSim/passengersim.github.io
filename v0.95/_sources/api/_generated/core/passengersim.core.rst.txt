@@ -1,0 +1,71 @@
+﻿.. rst-class:: page_title_prefix
+
+    passengersim.
+
+core
+====
+
+.. automodule:: passengersim.core
+   :no-members:
+
+
+
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree: .
+   :template: autosummary/class.rst
+
+   Airport
+   BookingCurve
+   Bucket
+   Cabin
+   Carrier
+   ChoiceModel
+   DecisionWindow
+   Demand
+   DynamicProgram
+   Event
+   Fare
+   Forecast
+   ForecastAccessor
+   ForecastData
+   ForecastGroup
+   Frat5
+   Generator
+   History
+   Leg
+   Market
+   Path
+   PathClass
+   ProBP
+   Profiler
+   SimulationEngine
+   UserAction
+
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree: .
+
+   build_connections
+
+
+
+
+
+.. rubric:: Exceptions
+
+.. autosummary::
+   :toctree: .
+
+   LicenseError
+

@@ -1,0 +1,82 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.2
+kernelspec:
+  display_name: pax (3.12.13)
+  language: python
+  name: python3
+mystnb:
+  execution_timeout: 1800
+---
+
+(tracers-segmentation)=
+
+# Sales and revenue by passenger segment
+
+Track cumulative bookings and realized revenue by passenger segment at each data collection point
+(DCP). The tracer reads fare counters directly, so it also works when the simulation database is
+disabled.
+
+## Collect the data
+
+Load the 3MKT demo and attach the tracer before running it:
+
+```{code-cell} ipython3
+import passengersim as pax
+from passengersim.tracers import SegmentationTracer
+
+cfg = pax.Config.from_yaml(pax.demo_network("3MKT"))
+cfg.simulation_controls.num_trials = 1
+cfg.simulation_controls.num_samples = 800
+cfg.simulation_controls.burn_samples = 50
+cfg.simulation_controls.show_progress_bar = False
+cfg.db = None
+cfg.outputs.reports.clear()
+cfg.outputs._write_no_files()
+
+with pax.Simulation(cfg) as sim:
+    SegmentationTracer(markets=["BOS-LAX", "BOS-ORD"]).attach(sim)
+    summary = sim.run()
+table = summary.callback_data["segmentation_detail"]
+```
+
+To enable the same tracer in YAML:
+
+```yaml
+callbacks:
+  segmentation_detail:
+    parameters:
+      markets: [BOS-LAX, BOS-ORD]
+```
+
+## Read the results
+
+The table contains average cumulative `sold` and `revenue` per retained sample by carrier, origin,
+destination, booking class, segment, and days before departure. You can also read it as
+`summary.segmentation_detail_traced`. Markets are directional. Omit `markets` for all markets, or
+narrow the selection further with `carriers` and `segments`. The optional daily `priority` defaults
+to 1.
+
+```{code-cell} ipython3
+table.head()
+```
+
+```{code-cell} ipython3
+from passengersim.tracers.segmentation import segmentation_detail_traced
+
+segmentation_detail_traced(summary, timeframe=True, wide=True).head()
+```
+
+```{code-cell} ipython3
+summary.fig_segmentation_detail(metric="revenue", orig="BOS", dest="LAX")
+```
+
+`timeframe=True` gives sales and revenue **within** each timeframe. `wide=True` puts segments in
+columns. Use `segment_metric_table(summary, metric="revenue")` from the same module for a cumulative
+table of a single metric. For a filtered tracer, request a figure covering a market and carrier you
+collected. Broader booking requests fall back to the database; revenue figures require tracer
+coverage. See the [segmentation summary table](summary-table-segmentation-detail).

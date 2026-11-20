@@ -1,0 +1,42 @@
+PathBidPriceTracer
+==================
+
+.. currentmodule:: passengersim.tracers.bid_price
+
+.. autoclass:: PathBidPriceTracer
+   :inherited-members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~PathBidPriceTracer.__init__
+      ~PathBidPriceTracer.attach
+      ~PathBidPriceTracer.finalize
+      ~PathBidPriceTracer.fresh
+      ~PathBidPriceTracer.on_begin_sample
+      ~PathBidPriceTracer.on_daily
+      ~PathBidPriceTracer.on_end_sample
+      ~PathBidPriceTracer.on_finalize_sample
+      ~PathBidPriceTracer.on_initialize_sample
+      ~PathBidPriceTracer.reset
+      ~PathBidPriceTracer.setup
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~PathBidPriceTracer.hook
+      ~PathBidPriceTracer.name
+      ~PathBidPriceTracer.options_model
+      ~PathBidPriceTracer.options_version
+      ~PathBidPriceTracer.skip_burn
+      ~PathBidPriceTracer.bid_prices
+   
+   

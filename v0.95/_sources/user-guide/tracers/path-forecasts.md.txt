@@ -1,0 +1,73 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.2
+kernelspec:
+  display_name: pax (3.12.13)
+  language: python
+  name: python3
+mystnb:
+  execution_timeout: 1800
+---
+
+# Path forecasts
+
+Inspect the forecasts used for selected paths. The tracer takes a snapshot at the beginning of each
+retained sample and averages the forecast tables across samples.
+
+## Collect the data
+
+Load the 3MKT demo and attach the tracer before running it:
+
+```{code-cell} ipython3
+import passengersim as pax
+from passengersim.tracers.forecasts import PathForecastTracer
+
+cfg = pax.Config.from_yaml(pax.demo_network("3MKT"))
+cfg.simulation_controls.num_trials = 1
+cfg.simulation_controls.num_samples = 800
+cfg.simulation_controls.burn_samples = 50
+cfg.simulation_controls.show_progress_bar = False
+cfg.db = None
+cfg.outputs.reports.clear()
+cfg.outputs._write_no_files()
+cfg.carriers.AL1.rm_system = "P"
+
+with pax.Simulation(cfg) as sim:
+    PathForecastTracer(path_ids=[1, 5]).attach(sim)
+    summary = sim.run()
+table = summary.callback_data["selected_path_forecasts"]
+```
+
+To enable the same tracer in YAML:
+
+```yaml
+callbacks:
+  selected_path_forecasts:
+    parameters:
+      path_ids: [1, 5]
+```
+
+## Read the results
+
+Use the dashboard to explore the forecasts by booking class and data collection point (DCP). It
+shows forecast demand and its spread, expected demand within each timeframe, and sales and closure
+history where available.
+
+```{code-cell} ipython3
+table.xs(1, level="path_id")["mean_to_departure"].head()
+```
+
+```{code-cell} ipython3
+from passengersim.tracers.forecasts import fig_path_forecast_dashboard
+
+fig_path_forecast_dashboard(summary, path_id=1)
+```
+
+The dashboard also shows adjusted fares by booking class and timeframe. An unadjusted fare appears
+at its ordinary price, and a class closed by its advance-purchase restriction has a missing value.
+The snapshot reflects fares at the start of the sample; later changes by a custom RM step are
+outside that snapshot. See the [forecast summary tables](../summary-tables/forecasts.md).

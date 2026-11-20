@@ -1,0 +1,41 @@
+﻿.. rst-class:: page_title_prefix
+
+    passengersim.
+
+connection\_builder
+===================
+
+.. automodule:: passengersim.connection_builder
+   :no-members:
+
+
+
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree: .
+   :recursive:
+
+   circuity
+
+
+
+
+
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree: .
+
+   build_connections
+   check_connections
+   prebuild_connections
+
+
+
+
+

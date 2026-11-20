@@ -1,0 +1,33 @@
+CallbackDefinition
+==================
+
+.. currentmodule:: passengersim.callbacks.configured
+
+.. autoclass:: CallbackDefinition
+   :inherited-members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~CallbackDefinition.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~CallbackDefinition.kind
+      ~CallbackDefinition.output_name
+      ~CallbackDefinition.source
+      ~CallbackDefinition.factory
+      ~CallbackDefinition.when
+      ~CallbackDefinition.parameters_model
+      ~CallbackDefinition.version
+   
+   

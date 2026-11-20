@@ -1,0 +1,45 @@
+.. rst-class:: page_title_prefix
+
+    passengersim.callbacks.
+
+configured
+==========
+
+.. automodule:: passengersim.callbacks.configured
+   :no-members:
+
+
+
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree: .
+   :template: autosummary/class.rst
+
+   CallbackDefinition
+
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree: .
+
+   options_model_from_signature
+   preflight
+   prepare
+   register_callback
+   register_callback_factory
+   register_tracer
+   register_tracer_factory
+
+
+
+
+

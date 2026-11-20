@@ -1,0 +1,40 @@
+.. rst-class:: page_title_prefix
+
+    passengersim.tracers.
+
+generic
+=======
+
+.. automodule:: passengersim.tracers.generic
+   :no-members:
+
+
+
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree: .
+   :template: autosummary/class.rst
+
+   GenericTracer
+
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree: .
+
+   tracer_hooks
+   uses_hook_methods
+
+
+
+
+

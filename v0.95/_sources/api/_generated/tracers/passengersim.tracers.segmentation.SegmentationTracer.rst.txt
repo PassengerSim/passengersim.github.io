@@ -1,0 +1,45 @@
+SegmentationTracer
+==================
+
+.. currentmodule:: passengersim.tracers.segmentation
+
+.. autoclass:: SegmentationTracer
+   :inherited-members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~SegmentationTracer.__init__
+      ~SegmentationTracer.attach
+      ~SegmentationTracer.finalize
+      ~SegmentationTracer.fresh
+      ~SegmentationTracer.on_begin_sample
+      ~SegmentationTracer.on_daily
+      ~SegmentationTracer.on_end_sample
+      ~SegmentationTracer.on_finalize_sample
+      ~SegmentationTracer.on_initialize_sample
+      ~SegmentationTracer.reset
+      ~SegmentationTracer.setup
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~SegmentationTracer.hook
+      ~SegmentationTracer.name
+      ~SegmentationTracer.options_model
+      ~SegmentationTracer.options_version
+      ~SegmentationTracer.skip_burn
+      ~SegmentationTracer.markets
+      ~SegmentationTracer.carriers
+      ~SegmentationTracer.segments
+      ~SegmentationTracer.priority
+   
+   

@@ -1,0 +1,2976 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="cp-segmentation.html">
+      
+      
+        <link rel="next" href="bid-prices.html">
+      
+      
+      <link rel="icon" href="../../_static/favicon.png">
+    
+    
+      
+        <title>Segmentation and Booking Timeframes - PassengerSim</title>
+      
+    
+    
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.50640b526df5ff663.min.css?v=cff97996" />
+        <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+        <link rel="stylesheet" type="text/css" href="../../_static/css/extra.css?v=1e028aa6" />
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+
+<style>
+  /* Keep the Networks landing page in the top tabs, but omit its sidebar row. */
+  .md-sidebar--primary .md-nav__item:has(> a[href="../../networks/index.html"]) {
+    display: none;
+  }
+  
+</style>
+
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bookings-and-revenue-by-timeframe" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="PassengerSim" class="md-header__button md-logo" aria-label="PassengerSim" data-md-component="logo">
+      <img src="../../_static/logo.svg" alt="logo">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PassengerSim
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Segmentation and Booking Timeframes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/passengersim/passengersim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PassengerSim/passengersim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="../welcome.html" class="md-tabs__link">
+        
+  
+    
+  
+  <span>User Guide</span>
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../mechanics/counting-sims.html" class="md-tabs__link">
+        
+  
+    
+  
+  <span>Mechanics</span>
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/intro-3mkt.html" class="md-tabs__link">
+        
+  
+    
+  
+  <span>Examples</span>
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../networks/index.html" class="md-tabs__link">
+        
+  
+    
+  
+  <span>Networks</span>
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/_index.html" class="md-tabs__link">
+        
+  
+    
+  
+  <span>API</span>
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="PassengerSim" class="md-nav__button md-logo" aria-label="PassengerSim" data-md-component="logo">
+      <img src="../../_static/logo.svg" alt="logo">
+    </a>
+    PassengerSim
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/passengersim/passengersim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PassengerSim/passengersim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    <span>User Guide</span>
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            <span>User Guide</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../welcome.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 10H5L3 8l2-2h6V3l1-1 1 1v1h6l2 2-2 2h-6v2h6l2 2-2 2h-6v6a2 2 0 0 1 2 2H9a2 2 0 0 1 2-2z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Wayfinding</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.13 22.19-1.63-3.83c1.57-.58 3.04-1.36 4.4-2.27zM5.64 12.5l-3.83-1.63 6.1-2.77C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39S16.66.269 11 5.93c-2.19 2.19-3.5 4.6-4.35 6.71-.28.75-.09 1.57.46 2.13l2.13 2.12c.55.56 1.37.74 2.12.46A19.1 19.1 0 0 0 18.07 13c5.66-5.66 3.54-10.61 3.54-10.61m-7.07 7.07c-.78-.78-.78-2.05 0-2.83s2.05-.78 2.83 0c.77.78.78 2.05 0 2.83s-2.05.78-2.83 0m-5.66 7.07-1.41-1.41zM6.24 22l3.64-3.64c-.34-.09-.67-.24-.97-.45L4.83 22zM2 22h1.41l4.77-4.76-1.42-1.41L2 20.59zm0-2.83 4.09-4.08c-.21-.3-.36-.62-.45-.97L2 17.76z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Installation</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminology.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5m-1-14c-1.36-.6-3.16-1-4.5-1-1.2 0-2.4.15-3.5.5v11.5c1.1-.35 2.3-.5 3.5-.5 1.34 0 3.14.4 4.5 1zM13 19c1.36-.6 3.16-1 4.5-1 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.34 0-3.14.4-4.5 1zm1-2.65c.96-.35 2.12-.52 3.5-.52 1.04 0 1.88.08 2.5.24v-1.5a13.9 13.9 0 0 0-6 .19zm0-2.66c.96-.35 2.12-.53 3.5-.53 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23-1.28 0-2.45.15-3.5.45zM14 11c.96-.33 2.12-.5 3.5-.5.91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23-1.32 0-2.5.15-3.5.46z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Terminology</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../static-config.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2zM19 19H5V5h14zM6 15h12v2H6m0-6h12v2H6m0-6h12v2H6z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Raw Configuration</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dynamic-config.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m18 2 1.5 1.5L21 2v7.13l-2 2V4.91H5v14.18h5.5v1.41L9 22l-1.5-1.5L6 22l-1.5-1.5L3 22V2l1.5 1.5L6 2l1.5 1.5L9 2l1.5 1.5L12 2l1.5 1.5L15 2l1.5 1.5zm-5 17.96 6.13-6.13 2.04 2.04L15.04 22H13zm6.83-6.83.98-.98.02-.02c.05-.04.11-.08.17-.1a.5.5 0 0 1 .53.12l1.32 1.32c.2.2.2.53 0 .72l-.98.98zm-1.83-1-.87.87H6v-2h12zM15.13 15l-2 2H6v-2zM18 9V7H6v2z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Dynamic Configuration</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-editors.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.55 11.63 7.66 15.5 8 18l-1.05 1.06-1.77-3.19L2 14.11l1.06-1.06 2.48.35 3.89-3.9L2 5.62l1.41-1.41 9.2 2.12 3.89-3.89a1.49 1.49 0 0 1 2.12 0c.58.59.58 1.56 0 2.12l-3.89 3.89 1.3 5.65-2.09 2.09zM13 19.96V22h2.04l6.13-6.12-2.04-2.05zm9.85-6.49-1.32-1.32c-.2-.2-.53-.2-.72 0l-.98.98 2.04 2.04.98-.98c.2-.19.2-.52 0-.72"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Network Editors</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basic-usage.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9 4 2.5 5.5L17 12l-5.5 2.5L9 20l-2.5-5.5L1 12l5.5-2.5zm0 4.83L8 11l-2.17 1L8 13l1 2.17L10 13l2.17-1L10 11zM19 9l-1.26-2.74L15 5l2.74-1.25L19 1l1.25 2.75L23 5l-2.75 1.26zm0 14-1.26-2.74L15 19l2.74-1.25L19 15l1.25 2.75L23 19l-2.75 1.26z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Summary Outputs</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rm-systems.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 6h18v12H5zm9 3a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3M9 8a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2v-4a2 2 0 0 1-2-2zm-8 2h2v10h16v2H1z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>RM Systems</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rm-actions.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v12H3zm9 3a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3M7 8a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2v-4a2 2 0 0 1-2-2z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>RM Actions</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Database</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Experiments</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../callbacks.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.6 5.29c-1.1-.1-2.07.71-2.17 1.82L13.18 10H16v2h-3l-.44 5.07a3.986 3.986 0 0 1-4.33 3.63 4 4 0 0 1-3.06-1.87l1.5-1.5c.24.74.9 1.31 1.73 1.38 1.1.1 2.07-.71 2.17-1.82L11 12H8v-2h3.17l.27-3.07c.19-2.2 2.13-3.83 4.33-3.63 1.31.11 2.41.84 3.06 1.87l-1.5 1.5c-.24-.74-.9-1.31-1.73-1.38"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Callbacks</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracers.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.84 2.73c-.39 0-.77.15-1.07.44l-2.12 2.12 5.3 5.31 2.12-2.1c.6-.61.6-1.56 0-2.14L17.9 3.17c-.3-.29-.68-.44-1.06-.44M12.94 6l-8.1 8.11 2.56.28.18 2.29 2.28.17.29 2.56 8.1-8.11m-14 3.74L2.5 21.73l6.7-1.79-.24-2.16-2.31-.17-.18-2.32"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Tracers</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_14" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.45 15.18 22 7.31V21H2V3h2v12.54L9.5 6 16 9.78l4.24-7.33 1.73 1-5.23 9.05-6.51-3.75L4.31 19h2.26l4.39-7.56z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Visualizations</span>
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_14" id="__nav_1_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1_14">
+            <span class="md-nav__icon md-icon"></span>
+            <span>Visualizations</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="legs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Legs</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Services</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="carriers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Carriers</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="carrier-history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Carrier Histories</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cabins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Cabins</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="demands.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Demands</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fare-class-mix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Fare Class Mix</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cp-segmentation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Continuous Price Segmentation</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    <span>Segmentation and Booking Timeframes</span>
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="#" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Segmentation and Booking Timeframes</span>
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bookings-and-revenue-by-timeframe" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span>Bookings and Revenue by Timeframe</span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bookings-by-timeframe" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span>Bookings by Timeframe</span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cumulative-bookings-by-market" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span>Cumulative Bookings by Market</span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bid-prices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Bid Prices and Displacement</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="forecasts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Forecasts</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pre-simulation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Configuration Visualizations</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 2a8 8 0 0 1 8 8c0 2.4-1 4.5-2.7 6-1.4-1.3-3.3-2-5.3-2s-3.8.7-5.3 2C5 16.5 4 14.4 4 12a8 8 0 0 1 8-8m2 1.89c-.38.01-.74.26-.9.65l-1.29 3.23-.1.23c-.71.13-1.3.6-1.57 1.26-.41 1.03.09 2.19 1.12 2.6s2.19-.09 2.6-1.12c.26-.66.14-1.42-.29-1.98l.1-.26 1.29-3.21.01-.03c.2-.51-.05-1.09-.56-1.3-.13-.05-.26-.07-.41-.07M10 6a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 9a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 0a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Live Diagnostics</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firehose.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 15v-1H4v-2h1v-1h2v4zm14-3v-1h-2v4h2v-1h1v-2zm-1-6h-2.14C15.5 4.6 14.4 3.5 13 3.14V2h-2v1.14C9.6 3.5 8.5 4.6 8.14 6H6v2h12zm0 16H6c0-1.1.9-2 2-2V9h8v11a2 2 0 0 1 2 2m-8-9a2 2 0 1 0 4 0c0-1.11-.89-2-2-2s-2 .9-2 2"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Firehose</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    <span>Mechanics</span>
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            <span>Mechanics</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanics/counting-sims.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 10.73V19h-2v-7.64L15 12v7h-2v-6.38l-2 .64V19H9v-5.11l-2 .61V19H5v-3.85l-2.43.77L2 14l3-.95V5h2v7.42l2-.63V5h2v6.16l2-.63V5h2v4.9l2-.64V5h2v3.63L21 8l.57 1.92z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Counting Simulations</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanics/demand-generation.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.35 5.64c-.9-.64-1.12-1.88-.49-2.79.64-.9 1.88-1.12 2.79-.49.9.64 1.12 1.88.49 2.79-.64.9-1.88 1.12-2.79.49M16 19H8.93c-1.48 0-2.74-1.08-2.96-2.54L4 7H2l2 9.76A4.99 4.99 0 0 0 8.94 21H16m.23-6h-4.88l-1.03-4.1c1.58.89 3.28 1.54 5.15 1.22V10c-1.63.3-3.44-.28-4.69-1.26L9.14 7.47c-.23-.18-.49-.3-.76-.38a2.2 2.2 0 0 0-.99-.06h-.02a2.27 2.27 0 0 0-1.84 2.61l1.35 5.92A2.99 2.99 0 0 0 9.83 18h6.85l3.82 3 1.5-1.5"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Demand Generation</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanics/forecasting.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.38 8.38 2.12.96 2.12-.96-.96 2.12.96 2.12-2.12-.96-2.12.96.96-2.12zM16.5 2.5l1.09 2.91L20.5 6.5l-2.91 1.09-1.09 2.91-1.09-2.91L12.5 6.5l2.91-1.09zM6 19h1v-1a1 1 0 0 1 1-1h.26a7.47 7.47 0 0 1-3.76-6.5A7.5 7.5 0 0 1 12 3c1.05 0 2.05.22 2.96.61l-.37.98-1.42.53Q12.6 5 12 5a5.5 5.5 0 0 0-5.5 5.5A5.5 5.5 0 0 0 12 16c2.91 0 5.3-2.27 5.5-5.13l.91-2.46.71-.27c.25.74.38 1.54.38 2.36 0 2.78-1.5 5.2-3.76 6.5H16a1 1 0 0 1 1 1v1h1a2 2 0 0 1 2 2v1H4v-1a2 2 0 0 1 2-2"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Forecasting</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanics/todd.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 9c-.91 0-1.77.18-2.57.5l-.7-3.05 3.89-3.89c.58-.56.58-1.53 0-2.12s-1.54-.586-2.12 0l-3.89 3.89-9.2-2.12L0 3.62 7.43 7.5l-3.89 3.9-2.48-.35L0 12.11l3.18 1.76 1.77 3.19L6 16l-.34-2.5 3.89-3.87 1.02 1.96A6.995 6.995 0 0 0 16 23c3.87 0 7-3.13 7-7s-3.13-7-7-7m0 12c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m.5-4.75V12H15v5l3.61 2.16.75-1.22z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Time of Day Preferences</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanics/database-storage.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Database connections and consolidation</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanics/pxsim-storage.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3h18v4H3zm1 5h16v13H4zm5.5 3a.5.5 0 0 0-.5.5V13h6v-1.5a.5.5 0 0 0-.5-.5z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>PXSIM storage format</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    <span>Examples</span>
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            <span>Examples</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/intro-3mkt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>The 3MKT Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/diagnostic-logging.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Logging simulation diagnostics</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/EE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Basic Simulation</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/PE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Pro<wbr>BP Optimization</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/LL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Unrestricted Networks</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/QC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Q vs Conditional Forecasting</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/olympic-fcst.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Custom Forecaster</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/blf-curves.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Heuristic Intervention</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/continuous-price.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Continuous Pricing</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Labs</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    <span>Networks</span>
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            <span>Networks</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Networks</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/3mkt/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 7h2v5H8zM4.22 2h15.56C21 2 22 3 22 4.22v15.56A2.22 2.22 0 0 1 19.78 22H4.22C3 22 2 21 2 19.78V4.22A2.22 2.22 0 0 1 4.22 2M12 4a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8m2 3.5h2v4h-2zm-3.5 8.75a1.5 1.5 0 0 1 1.5-1.5 1.5 1.5 0 0 1 1.5 1.5V17h-3z"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>3MKT Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/europa/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.22 2A2.22 2.22 0 0 0 2 4.22v15.56C2 21 3 22 4.22 22h15.56A2.22 2.22 0 0 0 22 19.78V4.22C22 3 21 2 19.78 2zM11 4.07V6h2V4.07A8 8 0 0 1 20 12a8 8 0 0 1-7 7.93V18h-2v1.93A8 8 0 0 1 4 12a8 8 0 0 1 7-7.93M7.5 10.5A1.5 1.5 0 0 0 6 12c0 .83.66 1.5 1.5 1.5A1.5 1.5 0 0 0 9 12a1.5 1.5 0 0 0-1.5-1.5m9 0A1.5 1.5 0 0 0 15 12a1.5 1.5 0 0 0 1.5 1.5A1.5 1.5 0 0 0 18 12a1.5 1.5 0 0 0-1.5-1.5"/></svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Europa Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/ahab/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M2 2h8v6a4 4 0 0 1-3 3.87V19H5v-7.13A4 4 0 0 1 2 8V2Zm3 18h2l1 2H4l1-2ZM13 2h7l1 8-4.5-1L12 10l1-8Zm1 10 2.5-1 2.5 1v5l2.1 1.05a1.6 1.6 0 0 1 .9 1.43V22h-4l-2-2v2h-2V12Z"/>
+</svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>Ahab Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/u25/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+  <!-- Original network icon with a transparent hub opening. -->
+  <path d="M164 280H48M220 202 168 80M331 228 464 136M335 332 464 416" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="round"/>
+  <path fill-rule="evenodd" d="M368 280a112 112 0 1 1-224 0 112 112 0 1 1 224 0Zm-72 0a40 40 0 1 0-80 0 40 40 0 1 0 80 0Z"/>
+  <circle cx="48" cy="280" r="48"/>
+  <circle cx="168" cy="80" r="48"/>
+  <circle cx="464" cy="136" r="48"/>
+  <circle cx="464" cy="416" r="48"/>
+</svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>U25 Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/na26/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+  <!-- Original artwork: simplified continents cut out of a solid globe. -->
+  <path fill-rule="evenodd" d="M 256,0 C 114.61501,0 1.1113408e-4,114.61511 1.1113408e-4,256 1.1113408e-4,397.38489 114.61501,512 256,512 397.38499,512 511.99989,397.38489 511.99989,256 511.99989,114.61511 397.38499,0 256,0 Z M 124.24456,102.49276 C 147.12323,75.17321 203.37541,37.044495 289,51 c 11,15 10,29 -3,43 l -13,14 c -11,12 -9,29 4,39 13,10 30,6 37,-8 l 8,-16 c 5,-9 16,-9 23,-1 l 25,31 c 12,15 9,35 -5,47 l -31,26 c -9,8 -14,18 -16,30 l -4,26 c -1,10 -13,13 -18,4 l -9,-16 c -5,-10 -15,-14 -25,-10 l -16,7 c -12,5 -16,18 -10,29 l 4.08488,17.43276 c 17.91512,20.52361 34.59945,-20.33452 38.86249,-2.2352 l 6.43944,27.33954 c 2.20913,9.37918 59.41074,25.6605 71.11143,42.32761 -9.73785,10.39924 -7.79254,9.63885 -15.47599,19.67132 -8.46486,-21.23535 -19.49171,-19.66394 -31.60239,-25.89185 -12.64285,-6.50158 -27.47664,-7.31512 -41.17705,-11.1113 -17.81509,-4.9363 -37.72392,-5.28191 -53.34426,-15.16875 -14.76006,-9.34233 -23.53648,-25.84514 -34.52536,-39.42391 -10.8187,-13.36848 -22.2055,-26.48277 -30.87243,-41.33689 -10.11264,-17.33189 -19.01913,-35.72371 -24.26461,-55.09237 -5.43225,-20.05829 -10.46195,-47.17548 -7.09703,-61.93733 6.0465,-26.52588 14.57382,-30.64632 6.10544,-48.08087 z M 374,85 c 18.79736,12.877097 35.35119,28.75526 49,47 l -12,32 c -3,9 -7,16 -11,20 -5,6 -12,2 -13,-6 l -4,-25 c -1,-8 -5,-14 -10,-20 -10,-12 -8,-33 1,-48 z m -17.08608,296.00119 c 11,-10 16.91154,-13.56604 29.91154,-4.56604 l 31.17573,22.30424 c -12.15311,13.04357 -24.88908,31.77601 -74.39628,51.74177 l -7.04244,-18.08726 c -11,-12 9.35145,-39.39271 20.35145,-51.39271 z"/>
+</svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>NA26 Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/me26/index.html" class="md-nav__link">
+        
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+  <!-- Original artwork: simplified land cut out of a solid globe, centered on the Middle East. -->
+  <path fill-rule="evenodd" d="M256 0a256 256 0 1 0 0 512A256 256 0 0 0 256 0Z
+    M120 99A208 208 0 0 1 458 205
+    L426 221C415 226 410 236 406 247
+    C402 258 392 261 383 255
+    L374 250L368 302C367 314 362 326 354 328
+    C346 330 341 320 337 309
+    L322 273C319 266 313 261 306 258
+    L288 248C280 244 277 234 270 231
+    C263 228 259 234 263 241
+    L286 267C294 277 291 290 280 297
+    L251 314C240 320 231 316 226 306
+    L201 256C196 246 194 234 185 234
+    C179 234 180 244 185 254
+    L211 307C217 319 227 324 239 322
+    L257 318C267 316 272 326 265 334
+    L238 365C231 373 225 387 221 400
+    L212 428C207 443 194 448 183 438
+    L159 414C148 403 143 388 143 373
+    L143 338C143 326 135 318 123 318
+    L89 318C72 318 60 307 56 291
+    A208 208 0 0 1 56 199
+    L132 199C148 199 162 207 178 207
+    L195 207C204 207 212 200 212 191
+    C212 182 205 177 196 177
+    L179 177C171 177 166 173 161 167
+    L151 154C146 147 138 146 132 151
+    C125 157 116 154 114 146
+    C110 132 117 113 120 99Z"/>
+</svg>
+  
+  
+  <span class="md-ellipsis">
+    <span>ME26 Network</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    <span>API</span>
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            <span>API</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Passenger<wbr>Sim</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/callbacks/passengersim.callbacks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>callbacks</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/config.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>config</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/connection_builder/passengersim.connection_builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>connection_<wbr>builder</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/contrast/passengersim.contrast.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>contrast</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/core/passengersim.core.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>core</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/database.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Database</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/driver/passengersim.driver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>driver</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/experiments/passengersim.experiments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>experiments</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>rm</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/summaries/passengersim.summaries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>summaries</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/tracers/passengersim.tracers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>tracers</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/_generated/transforms/passengersim.transforms.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>transforms</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bookings-and-revenue-by-timeframe" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span>Bookings and Revenue by Timeframe</span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bookings-by-timeframe" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span>Bookings by Timeframe</span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cumulative-bookings-by-market" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span>Cumulative Bookings by Market</span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset" role="main">
+                
+                
+                  
+
+
+<h1 id="segmentation-and-booking-timeframes">Segmentation and Booking Timeframes<a class="headerlink" href="#segmentation-and-booking-timeframes" title="Link to this heading">¶</a></h1>
+<p>When do different kinds of passengers book, and how much revenue do they bring in? These charts let
+you follow bookings through the time leading up to departure and focus on a carrier, booking class,
+or market.</p>
+<p>You can read about the underlying data and how to collect it in
+<a class="reference internal" href="../summary-tables/segmentation.html"><span class="std std-doc">Segmentation and Booking Timeframes</span></a>.</p>
+<h2 id="bookings-and-revenue-by-timeframe">Bookings and Revenue by Timeframe<a class="headerlink" href="#bookings-and-revenue-by-timeframe" title="Link to this heading">¶</a></h2>
+<p>This chart shows bookings or revenue within each booking timeframe, separated by passenger segment.
+It is useful for seeing whether different groups book early or wait until close to departure.</p>
+<p>Choose <code class="docutils literal notranslate"><span class="pre">metric=&quot;bookings&quot;</span></code> to count bookings or <code class="docutils literal notranslate"><span class="pre">metric=&quot;revenue&quot;</span></code> to show the revenue they
+generate. Use <code class="docutils literal notranslate"><span class="pre">by_carrier</span></code> and <code class="docutils literal notranslate"><span class="pre">by_class</span></code> to separate carriers and booking classes: <code class="docutils literal notranslate"><span class="pre">True</span></code> shows
+them separately, <code class="docutils literal notranslate"><span class="pre">False</span></code> combines them, and a name selects just that carrier or class.</p>
+<p>For a single run, <code class="docutils literal notranslate"><span class="pre">exclude_nogo=True</span></code> leaves out the no-go carrier, which represents passengers who
+did not book. Comparisons offer <code class="docutils literal notranslate"><span class="pre">source_labels</span></code> to identify the runs on the chart and <code class="docutils literal notranslate"><span class="pre">ratio</span></code> to add
+reference values to the tooltips.</p>
+<p>For one run, call
+<a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.SimulationTables.html#passengersim.summaries.SimulationTables.fig_segmentation_by_timeframe" title="passengersim.summaries.SimulationTables.fig_segmentation_by_timeframe (Python method)"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">fig_segmentation_by_timeframe</span></code></span></a>
+on a single <a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.SimulationTables.html#passengersim.summaries.SimulationTables" title="passengersim.summaries.SimulationTables (Python class) — Bases: SimTabCarriers, SimTabDemandToCome, SimTabCabins, SimTabDisplacementHistory, SimTabForecasts, SimTabLegBidPriceHistory, SimTabPathClasses, SimTabLegBuckets, SimTabSegmentationDetail, SimTabServices, SimTabLegs, SimTabLocalAndFlowYields, SimTabContinuousPricingSegmentation, SimTabBidPriceHistory, SimTabDemands, SimTabFareClassMix, SimTabPathBidPriceHistory, SimTabPaths, SimTabPathLegs, SimTabSegByTimeframe, SimTabLegCallbackDetail, GenericSimulationTables"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">SimulationTables</span></code></span></a> object:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">summary</span><span class="o">.</span><span class="n">fig_segmentation_by_timeframe</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span> <span class="n">by_carrier</span><span class="o">=</span><span class="s2">&quot;Tapas&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<style>
+  #altair-viz-e784d32d65594fc2862b1540b1081679.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-e784d32d65594fc2862b1540b1081679.vega-embed details,
+  #altair-viz-e784d32d65594fc2862b1540b1081679.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-e784d32d65594fc2862b1540b1081679"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-e784d32d65594fc2862b1540b1081679") {
+      outputDiv = document.getElementById("altair-viz-e784d32d65594fc2862b1540b1081679");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousHeight": 300, "continuousWidth": 400}, "range": {"category": ["#6a3d9a", "#cab2d6", "#33a02c", "#b2df8a", "#ff7f00", "#fdbf6f", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#b15928", "#e3d086"], "heatmap": "plasma"}, "title": {"font": "Roboto, Arial, sans-serif", "fontSize": 18, "anchor": "start", "offset": 8}, "axis": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "header": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "legend": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "bar": {"color": "#6a3d9a"}, "mark": {"color": "#6a3d9a"}, "line": {"color": "#6a3d9a"}}, "data": {"name": "data-13bb4fb4f02d887e56ebde6675ac1276"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "segment", "title": "Passenger Type", "type": "nominal"}, "tooltip": [{"field": "segment", "title": "Passenger Type", "type": "nominal"}, {"field": "days_prior", "title": "Days Prior", "type": "quantitative"}, {"field": "revenue", "format": "$,.0f", "title": "Revenue", "type": "quantitative"}], "x": {"field": "days_prior", "scale": {"reverse": true}, "title": "Days Prior to Departure", "type": "ordinal"}, "y": {"field": "revenue", "type": "quantitative"}}, "height": 200, "title": "Revenue by Timeframe (Tapas)", "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-13bb4fb4f02d887e56ebde6675ac1276": [{"days_prior": 1, "segment": "business", "revenue": 3573.366666666667}, {"days_prior": 1, "segment": "leisure", "revenue": 232.69999999999996}, {"days_prior": 3, "segment": "business", "revenue": 5338.166666666667}, {"days_prior": 3, "segment": "leisure", "revenue": 252.26666666666665}, {"days_prior": 5, "segment": "business", "revenue": 3751.3}, {"days_prior": 5, "segment": "leisure", "revenue": 1077.6222222222223}, {"days_prior": 7, "segment": "business", "revenue": 6241.055555555557}, {"days_prior": 7, "segment": "leisure", "revenue": 1362.0111111111112}, {"days_prior": 10, "segment": "business", "revenue": 8928.261111111111}, {"days_prior": 10, "segment": "leisure", "revenue": 2550.3611111111113}, {"days_prior": 14, "segment": "business", "revenue": 11094.666666666666}, {"days_prior": 14, "segment": "leisure", "revenue": 4335.372222222223}, {"days_prior": 17, "segment": "business", "revenue": 7071.963888888889}, {"days_prior": 17, "segment": "leisure", "revenue": 4504.002777777778}, {"days_prior": 21, "segment": "business", "revenue": 8194.849999999999}, {"days_prior": 21, "segment": "leisure", "revenue": 6607.980555555556}, {"days_prior": 24, "segment": "business", "revenue": 4456.638888888889}, {"days_prior": 24, "segment": "leisure", "revenue": 4239.661111111111}, {"days_prior": 28, "segment": "business", "revenue": 4551.599999999999}, {"days_prior": 28, "segment": "leisure", "revenue": 7890.461111111112}, {"days_prior": 31, "segment": "business", "revenue": 3071.333333333333}, {"days_prior": 31, "segment": "leisure", "revenue": 10909.844444444445}, {"days_prior": 35, "segment": "business", "revenue": 4692.391666666666}, {"days_prior": 35, "segment": "leisure", "revenue": 25968.841666666667}, {"days_prior": 42, "segment": "business", "revenue": 6324.658333333333}, {"days_prior": 42, "segment": "leisure", "revenue": 38251.74722222222}, {"days_prior": 49, "segment": "business", "revenue": 2366.386111111111}, {"days_prior": 49, "segment": "leisure", "revenue": 41027.525}, {"days_prior": 56, "segment": "business", "revenue": 766.6888888888889}, {"days_prior": 56, "segment": "leisure", "revenue": 25044.025}, {"days_prior": 63, "segment": "business", "revenue": 800.5166666666667}, {"days_prior": 63, "segment": "leisure", "revenue": 36266.727777777785}]}}, {"mode": "vega-lite"});
+</script></div></div>
+</div>
+<p>To compare runs, use
+<a class="reference internal" href="../../api/_generated/contrast/passengersim.contrast.fig_segmentation_by_timeframe.html#passengersim.contrast.fig_segmentation_by_timeframe" title="passengersim.contrast.fig_segmentation_by_timeframe (Python function) — Generate a figure contrasting segmentation by timeframe for one or more runs."><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">fig_segmentation_by_timeframe</span></code></span></a> on a
+<a class="reference internal" href="../../api/_generated/contrast/passengersim.contrast.Contrast.html#passengersim.contrast.Contrast" title="passengersim.contrast.Contrast (Python class) — Bases: dict"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">Contrast</span></code></span></a> object:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">contrast</span><span class="o">.</span><span class="n">fig_segmentation_by_timeframe</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span> <span class="n">by_carrier</span><span class="o">=</span><span class="s2">&quot;Tapas&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<style>
+  #altair-viz-3fd562a282694b23843ec97719a20dfc.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-3fd562a282694b23843ec97719a20dfc.vega-embed details,
+  #altair-viz-3fd562a282694b23843ec97719a20dfc.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-3fd562a282694b23843ec97719a20dfc"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-3fd562a282694b23843ec97719a20dfc") {
+      outputDiv = document.getElementById("altair-viz-3fd562a282694b23843ec97719a20dfc");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousHeight": 300, "continuousWidth": 400}, "range": {"category": ["#6a3d9a", "#cab2d6", "#33a02c", "#b2df8a", "#ff7f00", "#fdbf6f", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#b15928", "#e3d086"], "heatmap": "plasma"}, "title": {"font": "Roboto, Arial, sans-serif", "fontSize": 18, "anchor": "start", "offset": 8}, "axis": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif", "labelFontSize": 12, "titleFontSize": 12}, "header": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "legend": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif", "labelFontSize": 15, "titleFontSize": 12}, "bar": {"color": "#6a3d9a"}, "mark": {"color": "#6a3d9a"}, "line": {"color": "#6a3d9a"}}, "data": {"name": "data-980c6f4517b7b57a45feb5d46c9fd287"}, "mark": {"type": "line"}, "encoding": {"color": {"field": "source", "sort": ["europa", "europa/upe"], "title": "Source", "type": "nominal"}, "strokeDash": {"field": "segment", "title": "Passenger Type", "type": "nominal"}, "strokeWidth": {"field": "source", "sort": ["europa", "europa/upe"], "title": "Source", "type": "nominal"}, "tooltip": [{"field": "source", "title": "Source", "type": "nominal"}, {"field": "segment", "title": "Passenger Type", "type": "nominal"}, {"field": "days_prior", "title": "Days Prior", "type": "quantitative"}, {"field": "revenue", "format": ".2f", "type": "quantitative"}], "x": {"field": "days_prior", "scale": {"reverse": true}, "title": "Days Prior to Departure", "type": "ordinal"}, "y": {"field": "revenue", "type": "quantitative"}}, "height": 300, "title": "Revenue by Timeframe (Tapas)", "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-980c6f4517b7b57a45feb5d46c9fd287": [{"source": "europa/upe", "days_prior": 1, "segment": "business", "revenue": 3573.366666666667}, {"source": "europa/upe", "days_prior": 24, "segment": "business", "revenue": 4456.638888888889}, {"source": "europa/upe", "days_prior": 3, "segment": "leisure", "revenue": 252.26666666666665}, {"source": "europa/upe", "days_prior": 5, "segment": "business", "revenue": 3751.3}, {"source": "europa/upe", "days_prior": 5, "segment": "leisure", "revenue": 1077.6222222222223}, {"source": "europa/upe", "days_prior": 7, "segment": "business", "revenue": 6241.055555555557}, {"source": "europa/upe", "days_prior": 7, "segment": "leisure", "revenue": 1362.0111111111112}, {"source": "europa/upe", "days_prior": 10, "segment": "business", "revenue": 8928.261111111111}, {"source": "europa/upe", "days_prior": 10, "segment": "leisure", "revenue": 2550.3611111111113}, {"source": "europa/upe", "days_prior": 14, "segment": "business", "revenue": 11094.666666666666}, {"source": "europa/upe", "days_prior": 14, "segment": "leisure", "revenue": 4335.372222222223}, {"source": "europa/upe", "days_prior": 17, "segment": "business", "revenue": 7071.963888888889}, {"source": "europa/upe", "days_prior": 17, "segment": "leisure", "revenue": 4504.002777777778}, {"source": "europa/upe", "days_prior": 21, "segment": "business", "revenue": 8194.849999999999}, {"source": "europa/upe", "days_prior": 21, "segment": "leisure", "revenue": 6607.980555555556}, {"source": "europa/upe", "days_prior": 24, "segment": "leisure", "revenue": 4239.661111111111}, {"source": "europa/upe", "days_prior": 1, "segment": "leisure", "revenue": 232.69999999999996}, {"source": "europa/upe", "days_prior": 28, "segment": "business", "revenue": 4551.599999999999}, {"source": "europa/upe", "days_prior": 28, "segment": "leisure", "revenue": 7890.461111111112}, {"source": "europa/upe", "days_prior": 31, "segment": "business", "revenue": 3071.333333333333}, {"source": "europa/upe", "days_prior": 31, "segment": "leisure", "revenue": 10909.844444444445}, {"source": "europa/upe", "days_prior": 35, "segment": "business", "revenue": 4692.391666666666}, {"source": "europa/upe", "days_prior": 35, "segment": "leisure", "revenue": 25968.841666666667}, {"source": "europa/upe", "days_prior": 42, "segment": "business", "revenue": 6324.658333333333}, {"source": "europa/upe", "days_prior": 42, "segment": "leisure", "revenue": 38251.74722222222}, {"source": "europa/upe", "days_prior": 49, "segment": "business", "revenue": 2366.386111111111}, {"source": "europa/upe", "days_prior": 49, "segment": "leisure", "revenue": 41027.525}, {"source": "europa/upe", "days_prior": 56, "segment": "business", "revenue": 766.6888888888889}, {"source": "europa/upe", "days_prior": 56, "segment": "leisure", "revenue": 25044.025}, {"source": "europa/upe", "days_prior": 63, "segment": "business", "revenue": 800.5166666666667}, {"source": "europa/upe", "days_prior": 3, "segment": "business", "revenue": 5338.166666666667}, {"source": "europa/upe", "days_prior": 63, "segment": "leisure", "revenue": 36266.727777777785}, {"source": "europa", "days_prior": 1, "segment": "leisure", "revenue": 220.46666666666667}, {"source": "europa", "days_prior": 63, "segment": "leisure", "revenue": 29316.275}, {"source": "europa", "days_prior": 3, "segment": "business", "revenue": 5178.366666666666}, {"source": "europa", "days_prior": 3, "segment": "leisure", "revenue": 244.4333333333333}, {"source": "europa", "days_prior": 5, "segment": "business", "revenue": 4667.633333333333}, {"source": "europa", "days_prior": 5, "segment": "leisure", "revenue": 1248.0777777777776}, {"source": "europa", "days_prior": 7, "segment": "business", "revenue": 7179.177777777777}, {"source": "europa", "days_prior": 7, "segment": "leisure", "revenue": 1433.6888888888889}, {"source": "europa", "days_prior": 10, "segment": "business", "revenue": 11374.466666666667}, {"source": "europa", "days_prior": 10, "segment": "leisure", "revenue": 3190.4777777777776}, {"source": "europa", "days_prior": 14, "segment": "business", "revenue": 12928.372222222222}, {"source": "europa", "days_prior": 14, "segment": "leisure", "revenue": 4978.400000000001}, {"source": "europa", "days_prior": 17, "segment": "business", "revenue": 8299.063888888888}, {"source": "europa", "days_prior": 17, "segment": "leisure", "revenue": 5923.222222222222}, {"source": "europa", "days_prior": 21, "segment": "business", "revenue": 8969.902777777777}, {"source": "europa", "days_prior": 21, "segment": "leisure", "revenue": 7887.263888888889}, {"source": "europa", "days_prior": 24, "segment": "business", "revenue": 4884.519444444444}, {"source": "europa", "days_prior": 24, "segment": "leisure", "revenue": 5542.263888888889}, {"source": "europa", "days_prior": 28, "segment": "business", "revenue": 4774.7555555555555}, {"source": "europa", "days_prior": 28, "segment": "leisure", "revenue": 9824.51388888889}, {"source": "europa", "days_prior": 31, "segment": "business", "revenue": 3156.175}, {"source": "europa", "days_prior": 31, "segment": "leisure", "revenue": 12790.252777777778}, {"source": "europa", "days_prior": 35, "segment": "business", "revenue": 4698.533333333334}, {"source": "europa", "days_prior": 35, "segment": "leisure", "revenue": 28570.03888888889}, {"source": "europa", "days_prior": 42, "segment": "business", "revenue": 6216.733333333334}, {"source": "europa", "days_prior": 42, "segment": "leisure", "revenue": 36627.86111111111}, {"source": "europa", "days_prior": 49, "segment": "business", "revenue": 2154.7055555555557}, {"source": "europa", "days_prior": 49, "segment": "leisure", "revenue": 34677.75833333333}, {"source": "europa", "days_prior": 56, "segment": "business", "revenue": 656.8583333333333}, {"source": "europa", "days_prior": 56, "segment": "leisure", "revenue": 20538.46388888889}, {"source": "europa", "days_prior": 63, "segment": "business", "revenue": 688.2222222222222}, {"source": "europa", "days_prior": 1, "segment": "business", "revenue": 3651.633333333333}]}}, {"mode": "vega-lite"});
+</script></div></div>
+</div>
+<h2 id="bookings-by-timeframe">Bookings by Timeframe<a class="headerlink" href="#bookings-by-timeframe" title="Link to this heading">¶</a></h2>
+<p>If you are interested in bookings rather than revenue, you can use this shortcut. For a single run,
+it gives the same result as <code class="docutils literal notranslate"><span class="pre">fig_segmentation_by_timeframe(&quot;bookings&quot;,</span> <span class="pre">...)</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">by_carrier</span></code> and <code class="docutils literal notranslate"><span class="pre">by_class</span></code> as above. Comparisons also let you select a passenger segment with
+<code class="docutils literal notranslate"><span class="pre">by_segment</span></code>. Set <code class="docutils literal notranslate"><span class="pre">source_labels=True</span></code> to label runs directly, which is useful when you share a
+static image without hover tooltips.</p>
+<p>For one run, call
+<a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.SimulationTables.html#passengersim.summaries.SimulationTables.fig_bookings_by_timeframe" title="passengersim.summaries.SimulationTables.fig_bookings_by_timeframe (Python method)"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">fig_bookings_by_timeframe</span></code></span></a> on
+a single <a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.SimulationTables.html#passengersim.summaries.SimulationTables" title="passengersim.summaries.SimulationTables (Python class) — Bases: SimTabCarriers, SimTabDemandToCome, SimTabCabins, SimTabDisplacementHistory, SimTabForecasts, SimTabLegBidPriceHistory, SimTabPathClasses, SimTabLegBuckets, SimTabSegmentationDetail, SimTabServices, SimTabLegs, SimTabLocalAndFlowYields, SimTabContinuousPricingSegmentation, SimTabBidPriceHistory, SimTabDemands, SimTabFareClassMix, SimTabPathBidPriceHistory, SimTabPaths, SimTabPathLegs, SimTabSegByTimeframe, SimTabLegCallbackDetail, GenericSimulationTables"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">SimulationTables</span></code></span></a> object:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">summary</span><span class="o">.</span><span class="n">fig_bookings_by_timeframe</span><span class="p">(</span><span class="n">by_carrier</span><span class="o">=</span><span class="s2">&quot;Tapas&quot;</span><span class="p">,</span> <span class="n">by_class</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<style>
+  #altair-viz-cd373f4ec7894ef98d457932d49209b9.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-cd373f4ec7894ef98d457932d49209b9.vega-embed details,
+  #altair-viz-cd373f4ec7894ef98d457932d49209b9.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-cd373f4ec7894ef98d457932d49209b9"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-cd373f4ec7894ef98d457932d49209b9") {
+      outputDiv = document.getElementById("altair-viz-cd373f4ec7894ef98d457932d49209b9");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousHeight": 300, "continuousWidth": 400}, "range": {"category": ["#6a3d9a", "#cab2d6", "#33a02c", "#b2df8a", "#ff7f00", "#fdbf6f", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#b15928", "#e3d086"], "heatmap": "plasma"}, "title": {"font": "Roboto, Arial, sans-serif", "fontSize": 18, "anchor": "start", "offset": 8}, "axis": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "header": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "legend": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "bar": {"color": "#6a3d9a"}, "mark": {"color": "#6a3d9a"}, "line": {"color": "#6a3d9a"}}, "data": {"name": "data-810d5c125c7d3b9490f7b4f5c5f2599c"}, "facet": {"row": {"field": "segment", "title": "Passenger Type", "type": "nominal"}}, "spec": {"mark": {"type": "bar"}, "encoding": {"color": {"field": "booking_class", "title": "Booking Class", "type": "nominal"}, "tooltip": [{"field": "booking_class", "title": "Booking Class", "type": "nominal"}, {"field": "segment", "title": "Passenger Type", "type": "nominal"}, {"field": "days_prior", "title": "Days Prior", "type": "quantitative"}, {"field": "bookings", "format": ",.2f", "title": "Bookings", "type": "quantitative"}], "x": {"field": "days_prior", "scale": {"reverse": true}, "title": "Days Prior to Departure", "type": "ordinal"}, "y": {"field": "bookings", "type": "quantitative"}}, "height": 200, "width": 500}, "title": "Bookings by Timeframe and Booking Class (Tapas)", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-810d5c125c7d3b9490f7b4f5c5f2599c": [{"booking_class": "Y1", "days_prior": 1, "segment": "business", "bookings": 5.803333333333334}, {"booking_class": "Y1", "days_prior": 1, "segment": "leisure", "bookings": 0.3755555555555556}, {"booking_class": "Y1", "days_prior": 3, "segment": "business", "bookings": 8.517777777777779}, {"booking_class": "Y1", "days_prior": 3, "segment": "leisure", "bookings": 0.4222222222222222}, {"booking_class": "Y1", "days_prior": 5, "segment": "business", "bookings": 0.71}, {"booking_class": "Y1", "days_prior": 5, "segment": "leisure", "bookings": 0.07222222222222223}, {"booking_class": "Y1", "days_prior": 7, "segment": "business", "bookings": 1.16}, {"booking_class": "Y1", "days_prior": 7, "segment": "leisure", "bookings": 0.10222222222222221}, {"booking_class": "Y1", "days_prior": 10, "segment": "business", "bookings": 2.005555555555556}, {"booking_class": "Y1", "days_prior": 10, "segment": "leisure", "bookings": 0.16333333333333333}, {"booking_class": "Y1", "days_prior": 14, "segment": "business", "bookings": 1.6755555555555557}, {"booking_class": "Y1", "days_prior": 14, "segment": "leisure", "bookings": 0.1322222222222222}, {"booking_class": "Y1", "days_prior": 17, "segment": "business", "bookings": 0.7466666666666667}, {"booking_class": "Y1", "days_prior": 17, "segment": "leisure", "bookings": 0.11777777777777777}, {"booking_class": "Y1", "days_prior": 21, "segment": "business", "bookings": 0.46222222222222226}, {"booking_class": "Y1", "days_prior": 21, "segment": "leisure", "bookings": 0.07222222222222223}, {"booking_class": "Y1", "days_prior": 24, "segment": "business", "bookings": 0.07222222222222223}, {"booking_class": "Y1", "days_prior": 24, "segment": "leisure", "bookings": 0.012222222222222223}, {"booking_class": "Y1", "days_prior": 28, "segment": "business", "bookings": 0.04}, {"booking_class": "Y1", "days_prior": 28, "segment": "leisure", "bookings": 0.008888888888888889}, {"booking_class": "Y1", "days_prior": 31, "segment": "business", "bookings": 0.01}, {"booking_class": "Y1", "days_prior": 31, "segment": "leisure", "bookings": 0.0016666666666666668}, {"booking_class": "Y2", "days_prior": 5, "segment": "business", "bookings": 8.176666666666668}, {"booking_class": "Y2", "days_prior": 5, "segment": "leisure", "bookings": 2.5500000000000003}, {"booking_class": "Y2", "days_prior": 7, "segment": "business", "bookings": 13.416666666666666}, {"booking_class": "Y2", "days_prior": 7, "segment": "leisure", "bookings": 3.111111111111111}, {"booking_class": "Y2", "days_prior": 10, "segment": "business", "bookings": 4.247777777777777}, {"booking_class": "Y2", "days_prior": 10, "segment": "leisure", "bookings": 0.4977777777777777}, {"booking_class": "Y2", "days_prior": 14, "segment": "business", "bookings": 4.482222222222222}, {"booking_class": "Y2", "days_prior": 14, "segment": "leisure", "bookings": 0.8755555555555556}, {"booking_class": "Y2", "days_prior": 17, "segment": "business", "bookings": 2.658888888888889}, {"booking_class": "Y2", "days_prior": 17, "segment": "leisure", "bookings": 0.9477777777777777}, {"booking_class": "Y2", "days_prior": 21, "segment": "business", "bookings": 2.3955555555555557}, {"booking_class": "Y2", "days_prior": 21, "segment": "leisure", "bookings": 0.9088888888888889}, {"booking_class": "Y2", "days_prior": 24, "segment": "business", "bookings": 1.0444444444444445}, {"booking_class": "Y2", "days_prior": 24, "segment": "leisure", "bookings": 0.4288888888888889}, {"booking_class": "Y2", "days_prior": 28, "segment": "business", "bookings": 0.6744444444444445}, {"booking_class": "Y2", "days_prior": 28, "segment": "leisure", "bookings": 0.49666666666666665}, {"booking_class": "Y2", "days_prior": 31, "segment": "business", "bookings": 0.16}, {"booking_class": "Y2", "days_prior": 31, "segment": "leisure", "bookings": 0.2488888888888889}, {"booking_class": "Y2", "days_prior": 35, "segment": "business", "bookings": 0.06666666666666667}, {"booking_class": "Y2", "days_prior": 35, "segment": "leisure", "bookings": 0.11555555555555556}, {"booking_class": "Y2", "days_prior": 42, "segment": "business", "bookings": 0.0033333333333333335}, {"booking_class": "Y2", "days_prior": 42, "segment": "leisure", "bookings": 0.0}, {"booking_class": "Y3", "days_prior": 10, "segment": "business", "bookings": 19.29444444444444}, {"booking_class": "Y3", "days_prior": 10, "segment": "leisure", "bookings": 7.455555555555556}, {"booking_class": "Y3", "days_prior": 14, "segment": "business", "bookings": 26.444444444444443}, {"booking_class": "Y3", "days_prior": 14, "segment": "leisure", "bookings": 12.551111111111112}, {"booking_class": "Y3", "days_prior": 17, "segment": "business", "bookings": 5.98888888888889}, {"booking_class": "Y3", "days_prior": 17, "segment": "leisure", "bookings": 2.841111111111111}, {"booking_class": "Y3", "days_prior": 21, "segment": "business", "bookings": 6.428888888888888}, {"booking_class": "Y3", "days_prior": 21, "segment": "leisure", "bookings": 3.815555555555555}, {"booking_class": "Y3", "days_prior": 24, "segment": "business", "bookings": 3.398888888888889}, {"booking_class": "Y3", "days_prior": 24, "segment": "leisure", "bookings": 2.338888888888889}, {"booking_class": "Y3", "days_prior": 28, "segment": "business", "bookings": 3.077777777777778}, {"booking_class": "Y3", "days_prior": 28, "segment": "leisure", "bookings": 3.6888888888888887}, {"booking_class": "Y3", "days_prior": 31, "segment": "business", "bookings": 1.692222222222222}, {"booking_class": "Y3", "days_prior": 31, "segment": "leisure", "bookings": 3.714444444444444}, {"booking_class": "Y3", "days_prior": 35, "segment": "business", "bookings": 1.3133333333333335}, {"booking_class": "Y3", "days_prior": 35, "segment": "leisure", "bookings": 3.7577777777777777}, {"booking_class": "Y3", "days_prior": 42, "segment": "business", "bookings": 0.2188888888888889}, {"booking_class": "Y3", "days_prior": 42, "segment": "leisure", "bookings": 0.5988888888888889}, {"booking_class": "Y3", "days_prior": 49, "segment": "business", "bookings": 0.0}, {"booking_class": "Y3", "days_prior": 49, "segment": "leisure", "bookings": 0.0033333333333333335}, {"booking_class": "Y4", "days_prior": 17, "segment": "business", "bookings": 14.123333333333333}, {"booking_class": "Y4", "days_prior": 17, "segment": "leisure", "bookings": 12.945555555555556}, {"booking_class": "Y4", "days_prior": 21, "segment": "business", "bookings": 18.875555555555554}, {"booking_class": "Y4", "days_prior": 21, "segment": "leisure", "bookings": 20.02}, {"booking_class": "Y4", "days_prior": 24, "segment": "business", "bookings": 3.9355555555555557}, {"booking_class": "Y4", "days_prior": 24, "segment": "leisure", "bookings": 3.516666666666667}, {"booking_class": "Y4", "days_prior": 28, "segment": "business", "bookings": 4.357777777777778}, {"booking_class": "Y4", "days_prior": 28, "segment": "leisure", "bookings": 7.04}, {"booking_class": "Y4", "days_prior": 31, "segment": "business", "bookings": 3.016666666666667}, {"booking_class": "Y4", "days_prior": 31, "segment": "leisure", "bookings": 9.813333333333333}, {"booking_class": "Y4", "days_prior": 35, "segment": "business", "bookings": 4.555555555555556}, {"booking_class": "Y4", "days_prior": 35, "segment": "leisure", "bookings": 21.225555555555555}, {"booking_class": "Y4", "days_prior": 42, "segment": "business", "bookings": 4.373333333333333}, {"booking_class": "Y4", "days_prior": 42, "segment": "leisure", "bookings": 17.694444444444443}, {"booking_class": "Y4", "days_prior": 49, "segment": "business", "bookings": 0.8388888888888889}, {"booking_class": "Y4", "days_prior": 49, "segment": "leisure", "bookings": 8.266666666666667}, {"booking_class": "Y4", "days_prior": 56, "segment": "business", "bookings": 0.06777777777777778}, {"booking_class": "Y4", "days_prior": 56, "segment": "leisure", "bookings": 1.6122222222222222}, {"booking_class": "Y4", "days_prior": 63, "segment": "business", "bookings": 0.0022222222222222222}, {"booking_class": "Y4", "days_prior": 63, "segment": "leisure", "bookings": 0.08111111111111112}, {"booking_class": "Y5", "days_prior": 24, "segment": "business", "bookings": 9.074444444444444}, {"booking_class": "Y5", "days_prior": 24, "segment": "leisure", "bookings": 12.702222222222224}, {"booking_class": "Y5", "days_prior": 28, "segment": "business", "bookings": 10.154444444444444}, {"booking_class": "Y5", "days_prior": 28, "segment": "leisure", "bookings": 23.938888888888886}, {"booking_class": "Y5", "days_prior": 31, "segment": "business", "bookings": 7.8822222222222225}, {"booking_class": "Y5", "days_prior": 31, "segment": "leisure", "bookings": 35.17666666666667}, {"booking_class": "Y5", "days_prior": 35, "segment": "business", "bookings": 14.313333333333333}, {"booking_class": "Y5", "days_prior": 35, "segment": "leisure", "bookings": 93.57444444444445}, {"booking_class": "Y5", "days_prior": 42, "segment": "business", "bookings": 24.02333333333333}, {"booking_class": "Y5", "days_prior": 42, "segment": "leisure", "bookings": 163.74555555555557}, {"booking_class": "Y5", "days_prior": 49, "segment": "business", "bookings": 10.18}, {"booking_class": "Y5", "days_prior": 49, "segment": "leisure", "bookings": 191.2744444444444}, {"booking_class": "Y5", "days_prior": 56, "segment": "business", "bookings": 3.571111111111111}, {"booking_class": "Y5", "days_prior": 56, "segment": "leisure", "bookings": 118.58777777777777}, {"booking_class": "Y5", "days_prior": 63, "segment": "business", "bookings": 3.7755555555555556}, {"booking_class": "Y5", "days_prior": 63, "segment": "leisure", "bookings": 171.35}]}}, {"mode": "vega-lite"});
+</script></div></div>
+</div>
+<p>To compare runs, use <a class="reference internal" href="../../api/_generated/contrast/passengersim.contrast.fig_bookings_by_timeframe.html#passengersim.contrast.fig_bookings_by_timeframe" title="passengersim.contrast.fig_bookings_by_timeframe (Python function) — Generate a figure contrasting bookings by timeframe for one or more runs."><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">fig_bookings_by_timeframe</span></code></span></a>
+on a <a class="reference internal" href="../../api/_generated/contrast/passengersim.contrast.Contrast.html#passengersim.contrast.Contrast" title="passengersim.contrast.Contrast (Python class) — Bases: dict"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">Contrast</span></code></span></a> object:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">contrast</span><span class="o">.</span><span class="n">fig_bookings_by_timeframe</span><span class="p">(</span><span class="n">by_carrier</span><span class="o">=</span><span class="s2">&quot;Tapas&quot;</span><span class="p">,</span> <span class="n">by_class</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<style>
+  #altair-viz-ad223505c25943e39276dd77cfd031ed.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-ad223505c25943e39276dd77cfd031ed.vega-embed details,
+  #altair-viz-ad223505c25943e39276dd77cfd031ed.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-ad223505c25943e39276dd77cfd031ed"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-ad223505c25943e39276dd77cfd031ed") {
+      outputDiv = document.getElementById("altair-viz-ad223505c25943e39276dd77cfd031ed");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousHeight": 300, "continuousWidth": 400}, "range": {"category": ["#6a3d9a", "#cab2d6", "#33a02c", "#b2df8a", "#ff7f00", "#fdbf6f", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#b15928", "#e3d086"], "heatmap": "plasma"}, "title": {"font": "Roboto, Arial, sans-serif", "fontSize": 18, "anchor": "start", "offset": 8}, "axis": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "header": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "legend": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "bar": {"color": "#6a3d9a"}, "mark": {"color": "#6a3d9a"}, "line": {"color": "#6a3d9a"}}, "data": {"name": "data-4371c855f8817e7948ab4fac7716d186"}, "facet": {"row": {"field": "segment", "title": "Passenger Segment", "type": "nominal"}}, "spec": {"mark": {"type": "bar"}, "encoding": {"color": {"field": "booking_class", "title": "Booking Class", "type": "nominal"}, "tooltip": [{"field": "source", "title": "Source", "type": "nominal"}, {"field": "segment", "title": "Passenger Segment", "type": "nominal"}, {"field": "booking_class", "title": "Booking Class", "type": "nominal"}, {"field": "days_prior", "title": "DfD", "type": "quantitative"}, {"field": "bookings", "format": ".2f", "type": "quantitative"}], "x": {"field": "days_prior", "scale": {"reverse": true}, "title": "Days Prior to Departure", "type": "ordinal"}, "xOffset": {"field": "source", "sort": ["europa", "europa/upe"], "title": "Source", "type": "nominal"}, "y": {"field": "bookings", "stack": true, "type": "quantitative"}}, "height": 200, "width": 500}, "title": "Bookings by Timeframe and Booking Class (Tapas)", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-4371c855f8817e7948ab4fac7716d186": [{"source": "europa/upe", "booking_class": "Y1", "days_prior": 5, "segment": "business", "bookings": 0.71}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 35, "segment": "business", "bookings": 0.06666666666666667}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 17, "segment": "leisure", "bookings": 0.9477777777777777}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 21, "segment": "business", "bookings": 2.3955555555555557}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 21, "segment": "leisure", "bookings": 0.9088888888888889}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 24, "segment": "business", "bookings": 1.0444444444444445}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 24, "segment": "leisure", "bookings": 0.4288888888888889}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 28, "segment": "business", "bookings": 0.6744444444444445}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 28, "segment": "leisure", "bookings": 0.49666666666666665}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 31, "segment": "business", "bookings": 0.16}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 31, "segment": "leisure", "bookings": 0.2488888888888889}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 35, "segment": "leisure", "bookings": 0.11555555555555556}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 14, "segment": "leisure", "bookings": 0.8755555555555556}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 42, "segment": "business", "bookings": 0.0033333333333333335}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 42, "segment": "leisure", "bookings": 0.0}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 10, "segment": "business", "bookings": 19.29444444444444}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 10, "segment": "leisure", "bookings": 7.455555555555556}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 14, "segment": "business", "bookings": 26.444444444444443}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 14, "segment": "leisure", "bookings": 12.551111111111112}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 17, "segment": "business", "bookings": 5.98888888888889}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 17, "segment": "leisure", "bookings": 2.841111111111111}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 21, "segment": "business", "bookings": 6.428888888888888}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 17, "segment": "business", "bookings": 2.658888888888889}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 14, "segment": "business", "bookings": 4.482222222222222}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 24, "segment": "business", "bookings": 3.398888888888889}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 24, "segment": "business", "bookings": 0.07222222222222223}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 7, "segment": "leisure", "bookings": 0.10222222222222221}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 10, "segment": "business", "bookings": 2.005555555555556}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 10, "segment": "leisure", "bookings": 0.16333333333333333}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 14, "segment": "business", "bookings": 1.6755555555555557}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 14, "segment": "leisure", "bookings": 0.1322222222222222}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 17, "segment": "business", "bookings": 0.7466666666666667}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 17, "segment": "leisure", "bookings": 0.11777777777777777}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 21, "segment": "business", "bookings": 0.46222222222222226}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 21, "segment": "leisure", "bookings": 0.07222222222222223}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 24, "segment": "leisure", "bookings": 0.012222222222222223}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 10, "segment": "leisure", "bookings": 0.4977777777777777}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 28, "segment": "business", "bookings": 0.04}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 28, "segment": "leisure", "bookings": 0.008888888888888889}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 31, "segment": "business", "bookings": 0.01}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 31, "segment": "leisure", "bookings": 0.0016666666666666668}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 5, "segment": "business", "bookings": 8.176666666666668}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 5, "segment": "leisure", "bookings": 2.5500000000000003}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 7, "segment": "business", "bookings": 13.416666666666666}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 7, "segment": "leisure", "bookings": 3.111111111111111}, {"source": "europa/upe", "booking_class": "Y2", "days_prior": 10, "segment": "business", "bookings": 4.247777777777777}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 21, "segment": "leisure", "bookings": 3.815555555555555}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 24, "segment": "leisure", "bookings": 2.338888888888889}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 5, "segment": "leisure", "bookings": 0.07222222222222223}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 31, "segment": "business", "bookings": 7.8822222222222225}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 49, "segment": "leisure", "bookings": 8.266666666666667}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 56, "segment": "business", "bookings": 0.06777777777777778}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 56, "segment": "leisure", "bookings": 1.6122222222222222}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 63, "segment": "business", "bookings": 0.0022222222222222222}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 63, "segment": "leisure", "bookings": 0.08111111111111112}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 24, "segment": "business", "bookings": 9.074444444444444}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 24, "segment": "leisure", "bookings": 12.702222222222224}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 28, "segment": "business", "bookings": 10.154444444444444}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 28, "segment": "leisure", "bookings": 23.938888888888886}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 31, "segment": "leisure", "bookings": 35.17666666666667}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 42, "segment": "leisure", "bookings": 17.694444444444443}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 35, "segment": "business", "bookings": 14.313333333333333}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 35, "segment": "leisure", "bookings": 93.57444444444445}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 42, "segment": "business", "bookings": 24.02333333333333}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 42, "segment": "leisure", "bookings": 163.74555555555557}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 49, "segment": "business", "bookings": 10.18}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 49, "segment": "leisure", "bookings": 191.2744444444444}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 56, "segment": "business", "bookings": 3.571111111111111}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 56, "segment": "leisure", "bookings": 118.58777777777777}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 63, "segment": "business", "bookings": 3.7755555555555556}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 49, "segment": "business", "bookings": 0.8388888888888889}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 42, "segment": "business", "bookings": 4.373333333333333}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 28, "segment": "business", "bookings": 3.077777777777778}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 17, "segment": "business", "bookings": 14.123333333333333}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 28, "segment": "leisure", "bookings": 3.6888888888888887}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 31, "segment": "business", "bookings": 1.692222222222222}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 31, "segment": "leisure", "bookings": 3.714444444444444}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 35, "segment": "business", "bookings": 1.3133333333333335}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 35, "segment": "leisure", "bookings": 3.7577777777777777}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 42, "segment": "business", "bookings": 0.2188888888888889}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 42, "segment": "leisure", "bookings": 0.5988888888888889}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 49, "segment": "business", "bookings": 0.0}, {"source": "europa/upe", "booking_class": "Y3", "days_prior": 49, "segment": "leisure", "bookings": 0.0033333333333333335}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 17, "segment": "leisure", "bookings": 12.945555555555556}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 35, "segment": "leisure", "bookings": 21.225555555555555}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 21, "segment": "business", "bookings": 18.875555555555554}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 21, "segment": "leisure", "bookings": 20.02}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 24, "segment": "business", "bookings": 3.9355555555555557}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 24, "segment": "leisure", "bookings": 3.516666666666667}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 28, "segment": "business", "bookings": 4.357777777777778}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 28, "segment": "leisure", "bookings": 7.04}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 31, "segment": "business", "bookings": 3.016666666666667}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 31, "segment": "leisure", "bookings": 9.813333333333333}, {"source": "europa/upe", "booking_class": "Y4", "days_prior": 35, "segment": "business", "bookings": 4.555555555555556}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 7, "segment": "business", "bookings": 1.16}, {"source": "europa/upe", "booking_class": "Y5", "days_prior": 63, "segment": "leisure", "bookings": 171.35}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 3, "segment": "business", "bookings": 8.517777777777779}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 1, "segment": "leisure", "bookings": 0.3755555555555556}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 1, "segment": "business", "bookings": 5.803333333333334}, {"source": "europa/upe", "booking_class": "Y1", "days_prior": 3, "segment": "leisure", "bookings": 0.4222222222222222}, {"source": "europa", "booking_class": "Y1", "days_prior": 1, "segment": "leisure", "bookings": 0.3711111111111111}, {"source": "europa", "booking_class": "Y2", "days_prior": 31, "segment": "leisure", "bookings": 0.017777777777777778}, {"source": "europa", "booking_class": "Y2", "days_prior": 17, "segment": "business", "bookings": 3.0944444444444446}, {"source": "europa", "booking_class": "Y2", "days_prior": 17, "segment": "leisure", "bookings": 0.9800000000000001}, {"source": "europa", "booking_class": "Y2", "days_prior": 21, "segment": "business", "bookings": 1.9255555555555555}, {"source": "europa", "booking_class": "Y2", "days_prior": 21, "segment": "leisure", "bookings": 0.6922222222222222}, {"source": "europa", "booking_class": "Y2", "days_prior": 24, "segment": "business", "bookings": 0.37666666666666665}, {"source": "europa", "booking_class": "Y2", "days_prior": 24, "segment": "leisure", "bookings": 0.1288888888888889}, {"source": "europa", "booking_class": "Y2", "days_prior": 28, "segment": "business", "bookings": 0.07888888888888888}, {"source": "europa", "booking_class": "Y2", "days_prior": 28, "segment": "leisure", "bookings": 0.03777777777777778}, {"source": "europa", "booking_class": "Y2", "days_prior": 31, "segment": "business", "bookings": 0.005555555555555556}, {"source": "europa", "booking_class": "Y2", "days_prior": 35, "segment": "leisure", "bookings": 0.0}, {"source": "europa", "booking_class": "Y2", "days_prior": 35, "segment": "business", "bookings": 0.0033333333333333335}, {"source": "europa", "booking_class": "Y2", "days_prior": 14, "segment": "business", "bookings": 6.257777777777778}, {"source": "europa", "booking_class": "Y3", "days_prior": 10, "segment": "business", "bookings": 22.526666666666667}, {"source": "europa", "booking_class": "Y3", "days_prior": 10, "segment": "leisure", "bookings": 8.412222222222221}, {"source": "europa", "booking_class": "Y3", "days_prior": 14, "segment": "business", "bookings": 28.34777777777778}, {"source": "europa", "booking_class": "Y3", "days_prior": 14, "segment": "leisure", "bookings": 13.713333333333333}, {"source": "europa", "booking_class": "Y3", "days_prior": 17, "segment": "business", "bookings": 7.538888888888889}, {"source": "europa", "booking_class": "Y3", "days_prior": 17, "segment": "leisure", "bookings": 5.246666666666667}, {"source": "europa", "booking_class": "Y3", "days_prior": 21, "segment": "business", "bookings": 8.066666666666666}, {"source": "europa", "booking_class": "Y2", "days_prior": 14, "segment": "leisure", "bookings": 1.4366666666666668}, {"source": "europa", "booking_class": "Y2", "days_prior": 10, "segment": "business", "bookings": 6.131111111111111}, {"source": "europa", "booking_class": "Y2", "days_prior": 10, "segment": "leisure", "bookings": 1.1844444444444446}, {"source": "europa", "booking_class": "Y1", "days_prior": 14, "segment": "leisure", "bookings": 0.16111111111111112}, {"source": "europa", "booking_class": "Y1", "days_prior": 3, "segment": "business", "bookings": 8.427777777777777}, {"source": "europa", "booking_class": "Y1", "days_prior": 3, "segment": "leisure", "bookings": 0.4055555555555556}, {"source": "europa", "booking_class": "Y1", "days_prior": 5, "segment": "business", "bookings": 1.4066666666666665}, {"source": "europa", "booking_class": "Y1", "days_prior": 5, "segment": "leisure", "bookings": 0.15444444444444444}, {"source": "europa", "booking_class": "Y1", "days_prior": 7, "segment": "business", "bookings": 1.9455555555555557}, {"source": "europa", "booking_class": "Y1", "days_prior": 7, "segment": "leisure", "bookings": 0.12666666666666668}, {"source": "europa", "booking_class": "Y1", "days_prior": 10, "segment": "business", "bookings": 2.766666666666667}, {"source": "europa", "booking_class": "Y1", "days_prior": 10, "segment": "leisure", "bookings": 0.2111111111111111}, {"source": "europa", "booking_class": "Y1", "days_prior": 14, "segment": "business", "bookings": 2.106666666666667}, {"source": "europa", "booking_class": "Y1", "days_prior": 17, "segment": "business", "bookings": 0.5388888888888889}, {"source": "europa", "booking_class": "Y3", "days_prior": 24, "segment": "business", "bookings": 3.668888888888889}, {"source": "europa", "booking_class": "Y1", "days_prior": 17, "segment": "leisure", "bookings": 0.06888888888888889}, {"source": "europa", "booking_class": "Y1", "days_prior": 21, "segment": "business", "bookings": 0.1288888888888889}, {"source": "europa", "booking_class": "Y1", "days_prior": 21, "segment": "leisure", "bookings": 0.01888888888888889}, {"source": "europa", "booking_class": "Y1", "days_prior": 24, "segment": "business", "bookings": 0.01}, {"source": "europa", "booking_class": "Y1", "days_prior": 24, "segment": "leisure", "bookings": 0.0022222222222222222}, {"source": "europa", "booking_class": "Y2", "days_prior": 5, "segment": "business", "bookings": 9.361111111111112}, {"source": "europa", "booking_class": "Y2", "days_prior": 5, "segment": "leisure", "bookings": 2.8433333333333337}, {"source": "europa", "booking_class": "Y2", "days_prior": 7, "segment": "business", "bookings": 14.318888888888887}, {"source": "europa", "booking_class": "Y2", "days_prior": 7, "segment": "leisure", "bookings": 3.2466666666666666}, {"source": "europa", "booking_class": "Y3", "days_prior": 21, "segment": "leisure", "bookings": 5.792222222222222}, {"source": "europa", "booking_class": "Y3", "days_prior": 28, "segment": "business", "bookings": 2.65}, {"source": "europa", "booking_class": "Y3", "days_prior": 24, "segment": "leisure", "bookings": 2.581111111111111}, {"source": "europa", "booking_class": "Y4", "days_prior": 49, "segment": "leisure", "bookings": 3.0544444444444445}, {"source": "europa", "booking_class": "Y4", "days_prior": 56, "segment": "leisure", "bookings": 0.1322222222222222}, {"source": "europa", "booking_class": "Y4", "days_prior": 63, "segment": "business", "bookings": 0.0}, {"source": "europa", "booking_class": "Y4", "days_prior": 63, "segment": "leisure", "bookings": 0.0033333333333333335}, {"source": "europa", "booking_class": "Y5", "days_prior": 24, "segment": "business", "bookings": 10.487777777777778}, {"source": "europa", "booking_class": "Y5", "days_prior": 24, "segment": "leisure", "bookings": 16.25777777777778}, {"source": "europa", "booking_class": "Y5", "days_prior": 28, "segment": "business", "bookings": 11.885555555555555}, {"source": "europa", "booking_class": "Y5", "days_prior": 28, "segment": "leisure", "bookings": 31.97111111111111}, {"source": "europa", "booking_class": "Y5", "days_prior": 31, "segment": "business", "bookings": 9.181111111111113}, {"source": "europa", "booking_class": "Y5", "days_prior": 31, "segment": "leisure", "bookings": 46.51111111111111}, {"source": "europa", "booking_class": "Y5", "days_prior": 35, "segment": "business", "bookings": 16.526666666666667}, {"source": "europa", "booking_class": "Y5", "days_prior": 35, "segment": "leisure", "bookings": 117.44}, {"source": "europa", "booking_class": "Y5", "days_prior": 42, "segment": "business", "bookings": 25.10777777777778}, {"source": "europa", "booking_class": "Y5", "days_prior": 42, "segment": "leisure", "bookings": 164.32111111111112}, {"source": "europa", "booking_class": "Y5", "days_prior": 49, "segment": "business", "bookings": 9.35}, {"source": "europa", "booking_class": "Y5", "days_prior": 49, "segment": "leisure", "bookings": 159.66444444444446}, {"source": "europa", "booking_class": "Y5", "days_prior": 56, "segment": "business", "bookings": 3.078888888888889}, {"source": "europa", "booking_class": "Y5", "days_prior": 56, "segment": "leisure", "bookings": 96.25111111111111}, {"source": "europa", "booking_class": "Y5", "days_prior": 63, "segment": "business", "bookings": 3.244444444444445}, {"source": "europa", "booking_class": "Y5", "days_prior": 63, "segment": "leisure", "bookings": 137.79111111111112}, {"source": "europa", "booking_class": "Y4", "days_prior": 56, "segment": "business", "bookings": 0.022222222222222223}, {"source": "europa", "booking_class": "Y4", "days_prior": 49, "segment": "business", "bookings": 0.5377777777777778}, {"source": "europa", "booking_class": "Y3", "days_prior": 28, "segment": "leisure", "bookings": 2.85}, {"source": "europa", "booking_class": "Y4", "days_prior": 42, "segment": "leisure", "bookings": 10.075555555555555}, {"source": "europa", "booking_class": "Y3", "days_prior": 31, "segment": "business", "bookings": 0.9088888888888889}, {"source": "europa", "booking_class": "Y3", "days_prior": 31, "segment": "leisure", "bookings": 1.5766666666666669}, {"source": "europa", "booking_class": "Y3", "days_prior": 35, "segment": "business", "bookings": 0.29111111111111115}, {"source": "europa", "booking_class": "Y3", "days_prior": 35, "segment": "leisure", "bookings": 0.52}, {"source": "europa", "booking_class": "Y3", "days_prior": 42, "segment": "business", "bookings": 0.022222222222222223}, {"source": "europa", "booking_class": "Y3", "days_prior": 42, "segment": "leisure", "bookings": 0.017777777777777778}, {"source": "europa", "booking_class": "Y4", "days_prior": 17, "segment": "business", "bookings": 15.994444444444445}, {"source": "europa", "booking_class": "Y4", "days_prior": 17, "segment": "leisure", "bookings": 15.278888888888888}, {"source": "europa", "booking_class": "Y4", "days_prior": 21, "segment": "business", "bookings": 20.445555555555554}, {"source": "europa", "booking_class": "Y4", "days_prior": 21, "segment": "leisure", "bookings": 22.603333333333335}, {"source": "europa", "booking_class": "Y4", "days_prior": 24, "segment": "business", "bookings": 4.847777777777778}, {"source": "europa", "booking_class": "Y4", "days_prior": 24, "segment": "leisure", "bookings": 5.951111111111111}, {"source": "europa", "booking_class": "Y4", "days_prior": 28, "segment": "business", "bookings": 5.178888888888889}, {"source": "europa", "booking_class": "Y4", "days_prior": 28, "segment": "leisure", "bookings": 10.483333333333334}, {"source": "europa", "booking_class": "Y4", "days_prior": 31, "segment": "business", "bookings": 3.4022222222222225}, {"source": "europa", "booking_class": "Y4", "days_prior": 31, "segment": "leisure", "bookings": 12.106666666666667}, {"source": "europa", "booking_class": "Y4", "days_prior": 35, "segment": "business", "bookings": 4.11}, {"source": "europa", "booking_class": "Y4", "days_prior": 35, "segment": "leisure", "bookings": 18.625555555555554}, {"source": "europa", "booking_class": "Y4", "days_prior": 42, "segment": "business", "bookings": 3.074444444444444}, {"source": "europa", "booking_class": "Y1", "days_prior": 1, "segment": "business", "bookings": 6.103333333333334}]}}, {"mode": "vega-lite"});
+</script></div></div>
+</div>
+<h2 id="cumulative-bookings-by-market">Cumulative Bookings by Market<a class="headerlink" href="#cumulative-bookings-by-market" title="Link to this heading">¶</a></h2>
+<p>This view adds market detail to the passenger-segment breakdown. Unlike the timeframe charts above,
+its booking counts are cumulative: a point includes bookings made up to that day.</p>
+<p>This chart uses the <code class="docutils literal notranslate"><span class="pre">segmentation_detail</span></code> table, which requires booking detail to be recorded during
+the simulation. Follow the collection instructions in
+<a class="reference internal" href="../summary-tables/segmentation.html"><span class="std std-doc">Segmentation and Booking Timeframes</span></a> before running your own
+network. You can focus on a carrier or booking class with <code class="docutils literal notranslate"><span class="pre">by_carrier</span></code> and <code class="docutils literal notranslate"><span class="pre">by_class</span></code>, and choose a
+market with <code class="docutils literal notranslate"><span class="pre">orig</span></code> and <code class="docutils literal notranslate"><span class="pre">dest</span></code>.</p>
+<p>The default demo archive has no fare-detail records. To show this chart, we replay the same demo
+configurations with fare recording enabled and prepare <code class="docutils literal notranslate"><span class="pre">segmentation_detail</span></code> before discarding the
+temporary databases. The sample counts, seed, and RM settings stay the same. This first collection
+can take a little longer; later calls use its separate cache.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">passengersim.contrast</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contrast</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_demo</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pax</span><span class="o">.</span><span class="n">SimulationTables</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Replay a demo with the recording needed by this page.&quot;&quot;&quot;</span>
+    <span class="n">cfg</span> <span class="o">=</span> <span class="n">pax</span><span class="o">.</span><span class="n">Config</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="n">pax</span><span class="o">.</span><span class="n">demo_network</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">outputs</span><span class="o">.</span><span class="n">_write_no_files</span><span class="p">()</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">outputs</span><span class="o">.</span><span class="n">reports</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;segmentation_detail&quot;</span><span class="p">}</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">simulation_controls</span><span class="o">.</span><span class="n">show_progress_bar</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">write_items</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;fare&quot;</span><span class="p">}</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">filename</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">result_directory</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">cfg</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">result_storage</span> <span class="o">=</span> <span class="s2">&quot;summary_only&quot;</span>
+    <span class="n">cache_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">())</span> <span class="o">/</span> <span class="s2">&quot;passengersim-viz-guide&quot;</span> <span class="o">/</span> <span class="s2">&quot;segmentation-detail-v1&quot;</span> <span class="o">/</span> <span class="n">name</span>
+    <span class="n">simulation_class</span> <span class="o">=</span> <span class="n">pax</span><span class="o">.</span><span class="n">MultiSimulation</span> <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">simulation_controls</span><span class="o">.</span><span class="n">num_trials</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">pax</span><span class="o">.</span><span class="n">Simulation</span>
+    <span class="k">with</span> <span class="n">simulation_class</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span> <span class="k">as</span> <span class="n">sim</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cache_dir</span><span class="o">=</span><span class="n">cache_dir</span><span class="p">)</span>
+
+
+<span class="n">recorded</span> <span class="o">=</span> <span class="n">Contrast</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">collect_demo</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;europa&quot;</span><span class="p">,</span> <span class="s2">&quot;europa/upe&quot;</span><span class="p">)})</span>
+<span class="n">recorded_summary</span> <span class="o">=</span> <span class="n">recorded</span><span class="p">[</span><span class="s2">&quot;europa/upe&quot;</span><span class="p">]</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>Cache hit for config with hash 7c74c79403d233a14081a639859d93ace135807ff5ad681ca38c87a8ad08e179. Loaded summary from cache.
+Cache hit for config with hash ebaaa4a9de522e7748ec39869f0b89712230440c4182804cebdc551d262e0e72. Loaded summary from cache.
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>For one run, call
+<a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.SimulationTables.html#passengersim.summaries.SimulationTables.fig_segmentation_detail" title="passengersim.summaries.SimulationTables.fig_segmentation_detail (Python method) — Plot the segmentation detail data."><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">fig_segmentation_detail</span></code></span></a> on a
+single <a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.SimulationTables.html#passengersim.summaries.SimulationTables" title="passengersim.summaries.SimulationTables (Python class) — Bases: SimTabCarriers, SimTabDemandToCome, SimTabCabins, SimTabDisplacementHistory, SimTabForecasts, SimTabLegBidPriceHistory, SimTabPathClasses, SimTabLegBuckets, SimTabSegmentationDetail, SimTabServices, SimTabLegs, SimTabLocalAndFlowYields, SimTabContinuousPricingSegmentation, SimTabBidPriceHistory, SimTabDemands, SimTabFareClassMix, SimTabPathBidPriceHistory, SimTabPaths, SimTabPathLegs, SimTabSegByTimeframe, SimTabLegCallbackDetail, GenericSimulationTables"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">SimulationTables</span></code></span></a> object:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">recorded_summary</span><span class="o">.</span><span class="n">fig_segmentation_detail</span><span class="p">(</span><span class="n">by_carrier</span><span class="o">=</span><span class="s2">&quot;Tapas&quot;</span><span class="p">,</span> <span class="n">orig</span><span class="o">=</span><span class="s2">&quot;KEF&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;MAD&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<style>
+  #altair-viz-e15fd187c624414e816529200584cc09.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-e15fd187c624414e816529200584cc09.vega-embed details,
+  #altair-viz-e15fd187c624414e816529200584cc09.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-e15fd187c624414e816529200584cc09"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-e15fd187c624414e816529200584cc09") {
+      outputDiv = document.getElementById("altair-viz-e15fd187c624414e816529200584cc09");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousHeight": 300, "continuousWidth": 400}, "range": {"category": ["#6a3d9a", "#cab2d6", "#33a02c", "#b2df8a", "#ff7f00", "#fdbf6f", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#b15928", "#e3d086"], "heatmap": "plasma"}, "title": {"font": "Roboto, Arial, sans-serif", "fontSize": 18, "anchor": "start", "offset": 8}, "axis": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "header": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "legend": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "bar": {"color": "#6a3d9a"}, "mark": {"color": "#6a3d9a"}, "line": {"color": "#6a3d9a"}}, "data": {"name": "data-506eb52a0ca746f1ba80f1fecf014f33"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "segment", "title": "Passenger Type", "type": "nominal"}, "tooltip": [{"field": "segment", "title": "Passenger Type", "type": "nominal"}, {"field": "days_prior", "title": "Days Prior", "type": "quantitative"}, {"field": "bookings", "format": ",.2f", "title": "Bookings", "type": "quantitative"}], "x": {"field": "days_prior", "scale": {"reverse": true}, "title": "Days Prior to Departure", "type": "ordinal"}, "y": {"field": "bookings", "title": "Bookings", "type": "quantitative"}}, "height": 200, "title": "Detailed Segmentation by Timeframe (KEF~MAD) (Tapas)", "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-506eb52a0ca746f1ba80f1fecf014f33": [{"days_prior": 1, "segment": "business", "bookings": 0.5444444444444445}, {"days_prior": 1, "segment": "leisure", "bookings": 0.054444444444444455}, {"days_prior": 3, "segment": "business", "bookings": 0.7544444444444444}, {"days_prior": 3, "segment": "leisure", "bookings": 0.05888888888888888}, {"days_prior": 5, "segment": "business", "bookings": 0.9233333333333335}, {"days_prior": 5, "segment": "leisure", "bookings": 0.3311111111111112}, {"days_prior": 7, "segment": "business", "bookings": 1.371111111111111}, {"days_prior": 7, "segment": "leisure", "bookings": 0.40444444444444444}, {"days_prior": 10, "segment": "business", "bookings": 2.554444444444445}, {"days_prior": 10, "segment": "leisure", "bookings": 1.2100000000000002}, {"days_prior": 14, "segment": "business", "bookings": 3.02}, {"days_prior": 14, "segment": "leisure", "bookings": 1.7877777777777781}, {"days_prior": 17, "segment": "business", "bookings": 2.1511111111111108}, {"days_prior": 17, "segment": "leisure", "bookings": 2.5277777777777777}, {"days_prior": 21, "segment": "business", "bookings": 2.4833333333333334}, {"days_prior": 21, "segment": "leisure", "bookings": 3.397777777777778}, {"days_prior": 24, "segment": "business", "bookings": 1.4855555555555553}, {"days_prior": 24, "segment": "leisure", "bookings": 2.684444444444447}, {"days_prior": 28, "segment": "business", "bookings": 1.478888888888889}, {"days_prior": 28, "segment": "leisure", "bookings": 4.785555555555556}, {"days_prior": 31, "segment": "business", "bookings": 0.9900000000000001}, {"days_prior": 31, "segment": "leisure", "bookings": 6.082222222222224}, {"days_prior": 35, "segment": "business", "bookings": 1.4766666666666668}, {"days_prior": 35, "segment": "leisure", "bookings": 13.036666666666667}, {"days_prior": 42, "segment": "business", "bookings": 1.9766666666666666}, {"days_prior": 42, "segment": "leisure", "bookings": 17.25222222222222}, {"days_prior": 49, "segment": "business", "bookings": 0.7322222222222221}, {"days_prior": 49, "segment": "leisure", "bookings": 17.487777777777776}, {"days_prior": 56, "segment": "business", "bookings": 0.2188888888888889}, {"days_prior": 56, "segment": "leisure", "bookings": 10.46}, {"days_prior": 63, "segment": "business", "bookings": 0.2522222222222222}, {"days_prior": 63, "segment": "leisure", "bookings": 15.081111111111111}]}}, {"mode": "vega-lite"});
+</script></div></div>
+</div>
+<p>To compare runs, call
+<a class="reference internal" href="../../api/_generated/summaries/passengersim.summaries.segmentation_detail.fig_segmentation_detail.html#passengersim.summaries.segmentation_detail.fig_segmentation_detail" title="passengersim.summaries.segmentation_detail.fig_segmentation_detail (Python function) — Plot the segmentation detail data."><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">fig_segmentation_detail</span></code></span></a> with
+a <a class="reference internal" href="../../api/_generated/contrast/passengersim.contrast.Contrast.html#passengersim.contrast.Contrast" title="passengersim.contrast.Contrast (Python class) — Bases: dict"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">Contrast</span></code></span></a> object. This is a standalone function, so import it
+before calling it. It accepts the same carrier, class, and market filters, plus <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>
+to adjust the layout.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">passengersim.summaries.segmentation_detail</span><span class="w"> </span><span class="kn">import</span> <span class="n">fig_segmentation_detail</span>
+
+<span class="n">fig_segmentation_detail</span><span class="p">(</span><span class="n">recorded</span><span class="p">,</span> <span class="n">by_carrier</span><span class="o">=</span><span class="s2">&quot;Tapas&quot;</span><span class="p">,</span> <span class="n">orig</span><span class="o">=</span><span class="s2">&quot;KEF&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;MAD&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<style>
+  #altair-viz-a5e7571e7d0c43bda46bf9843bb3a3ac.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-a5e7571e7d0c43bda46bf9843bb3a3ac.vega-embed details,
+  #altair-viz-a5e7571e7d0c43bda46bf9843bb3a3ac.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-a5e7571e7d0c43bda46bf9843bb3a3ac"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-a5e7571e7d0c43bda46bf9843bb3a3ac") {
+      outputDiv = document.getElementById("altair-viz-a5e7571e7d0c43bda46bf9843bb3a3ac");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousHeight": 300, "continuousWidth": 400}, "range": {"category": ["#6a3d9a", "#cab2d6", "#33a02c", "#b2df8a", "#ff7f00", "#fdbf6f", "#1f78b4", "#a6cee3", "#e31a1c", "#fb9a99", "#b15928", "#e3d086"], "heatmap": "plasma"}, "title": {"font": "Roboto, Arial, sans-serif", "fontSize": 18, "anchor": "start", "offset": 8}, "axis": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "header": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "legend": {"labelFont": "Roboto, Arial, sans-serif", "titleFont": "Roboto, Arial, sans-serif"}, "bar": {"color": "#6a3d9a"}, "mark": {"color": "#6a3d9a"}, "line": {"color": "#6a3d9a"}}, "data": {"name": "data-7036a611ed69559edc515cb2b3d44747"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "segment", "title": "Passenger Type", "type": "nominal"}, "tooltip": [{"field": "source", "title": "Source", "type": "nominal"}, {"field": "segment", "title": "Passenger Type", "type": "nominal"}, {"field": "days_prior", "title": "Days Prior", "type": "quantitative"}, {"field": "bookings", "format": ",.2f", "title": "Bookings", "type": "quantitative"}], "x": {"field": "days_prior", "scale": {"reverse": true}, "title": "Days Prior to Departure", "type": "ordinal"}, "xOffset": {"field": "source", "type": "nominal"}, "y": {"field": "bookings", "title": "Bookings", "type": "quantitative"}}, "height": 180, "title": "Detailed Segmentation by Timeframe (KEF~MAD, Tapas)", "width": 400, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-7036a611ed69559edc515cb2b3d44747": [{"source": "europa", "level_1": 0, "days_prior": 1, "segment": "business", "bookings": 0.5133333333333333}, {"source": "europa", "level_1": 1, "days_prior": 1, "segment": "leisure", "bookings": 0.05333333333333332}, {"source": "europa", "level_1": 2, "days_prior": 3, "segment": "business", "bookings": 0.7177777777777777}, {"source": "europa", "level_1": 3, "days_prior": 3, "segment": "leisure", "bookings": 0.053333333333333344}, {"source": "europa", "level_1": 4, "days_prior": 5, "segment": "business", "bookings": 0.9233333333333333}, {"source": "europa", "level_1": 5, "days_prior": 5, "segment": "leisure", "bookings": 0.3255555555555556}, {"source": "europa", "level_1": 6, "days_prior": 7, "segment": "business", "bookings": 1.3544444444444443}, {"source": "europa", "level_1": 7, "days_prior": 7, "segment": "leisure", "bookings": 0.3966666666666666}, {"source": "europa", "level_1": 8, "days_prior": 10, "segment": "business", "bookings": 2.5477777777777777}, {"source": "europa", "level_1": 9, "days_prior": 10, "segment": "leisure", "bookings": 1.162222222222222}, {"source": "europa", "level_1": 10, "days_prior": 14, "segment": "business", "bookings": 3.0333333333333337}, {"source": "europa", "level_1": 11, "days_prior": 14, "segment": "leisure", "bookings": 1.8499999999999999}, {"source": "europa", "level_1": 12, "days_prior": 17, "segment": "business", "bookings": 2.1611111111111114}, {"source": "europa", "level_1": 13, "days_prior": 17, "segment": "leisure", "bookings": 2.579999999999999}, {"source": "europa", "level_1": 14, "days_prior": 21, "segment": "business", "bookings": 2.4866666666666664}, {"source": "europa", "level_1": 15, "days_prior": 21, "segment": "leisure", "bookings": 3.581111111111111}, {"source": "europa", "level_1": 16, "days_prior": 24, "segment": "business", "bookings": 1.485555555555556}, {"source": "europa", "level_1": 17, "days_prior": 24, "segment": "leisure", "bookings": 2.784444444444447}, {"source": "europa", "level_1": 18, "days_prior": 28, "segment": "business", "bookings": 1.4788888888888887}, {"source": "europa", "level_1": 19, "days_prior": 28, "segment": "leisure", "bookings": 4.956666666666665}, {"source": "europa", "level_1": 20, "days_prior": 31, "segment": "business", "bookings": 0.9899999999999998}, {"source": "europa", "level_1": 21, "days_prior": 31, "segment": "leisure", "bookings": 6.316666666666668}, {"source": "europa", "level_1": 22, "days_prior": 35, "segment": "business", "bookings": 1.4766666666666668}, {"source": "europa", "level_1": 23, "days_prior": 35, "segment": "leisure", "bookings": 13.434444444444445}, {"source": "europa", "level_1": 24, "days_prior": 42, "segment": "business", "bookings": 1.9766666666666663}, {"source": "europa", "level_1": 25, "days_prior": 42, "segment": "leisure", "bookings": 17.362222222222222}, {"source": "europa", "level_1": 26, "days_prior": 49, "segment": "business", "bookings": 0.7322222222222221}, {"source": "europa", "level_1": 27, "days_prior": 49, "segment": "leisure", "bookings": 17.487777777777776}, {"source": "europa", "level_1": 28, "days_prior": 56, "segment": "business", "bookings": 0.2188888888888889}, {"source": "europa", "level_1": 29, "days_prior": 56, "segment": "leisure", "bookings": 10.46}, {"source": "europa", "level_1": 30, "days_prior": 63, "segment": "business", "bookings": 0.2522222222222222}, {"source": "europa", "level_1": 31, "days_prior": 63, "segment": "leisure", "bookings": 15.081111111111111}, {"source": "europa/upe", "level_1": 0, "days_prior": 1, "segment": "business", "bookings": 0.5444444444444445}, {"source": "europa/upe", "level_1": 1, "days_prior": 1, "segment": "leisure", "bookings": 0.054444444444444455}, {"source": "europa/upe", "level_1": 2, "days_prior": 3, "segment": "business", "bookings": 0.7544444444444444}, {"source": "europa/upe", "level_1": 3, "days_prior": 3, "segment": "leisure", "bookings": 0.05888888888888888}, {"source": "europa/upe", "level_1": 4, "days_prior": 5, "segment": "business", "bookings": 0.9233333333333335}, {"source": "europa/upe", "level_1": 5, "days_prior": 5, "segment": "leisure", "bookings": 0.3311111111111112}, {"source": "europa/upe", "level_1": 6, "days_prior": 7, "segment": "business", "bookings": 1.371111111111111}, {"source": "europa/upe", "level_1": 7, "days_prior": 7, "segment": "leisure", "bookings": 0.40444444444444444}, {"source": "europa/upe", "level_1": 8, "days_prior": 10, "segment": "business", "bookings": 2.554444444444445}, {"source": "europa/upe", "level_1": 9, "days_prior": 10, "segment": "leisure", "bookings": 1.2100000000000002}, {"source": "europa/upe", "level_1": 10, "days_prior": 14, "segment": "business", "bookings": 3.02}, {"source": "europa/upe", "level_1": 11, "days_prior": 14, "segment": "leisure", "bookings": 1.7877777777777781}, {"source": "europa/upe", "level_1": 12, "days_prior": 17, "segment": "business", "bookings": 2.1511111111111108}, {"source": "europa/upe", "level_1": 13, "days_prior": 17, "segment": "leisure", "bookings": 2.5277777777777777}, {"source": "europa/upe", "level_1": 14, "days_prior": 21, "segment": "business", "bookings": 2.4833333333333334}, {"source": "europa/upe", "level_1": 15, "days_prior": 21, "segment": "leisure", "bookings": 3.397777777777778}, {"source": "europa/upe", "level_1": 16, "days_prior": 24, "segment": "business", "bookings": 1.4855555555555553}, {"source": "europa/upe", "level_1": 17, "days_prior": 24, "segment": "leisure", "bookings": 2.684444444444447}, {"source": "europa/upe", "level_1": 18, "days_prior": 28, "segment": "business", "bookings": 1.478888888888889}, {"source": "europa/upe", "level_1": 19, "days_prior": 28, "segment": "leisure", "bookings": 4.785555555555556}, {"source": "europa/upe", "level_1": 20, "days_prior": 31, "segment": "business", "bookings": 0.9900000000000001}, {"source": "europa/upe", "level_1": 21, "days_prior": 31, "segment": "leisure", "bookings": 6.082222222222224}, {"source": "europa/upe", "level_1": 22, "days_prior": 35, "segment": "business", "bookings": 1.4766666666666668}, {"source": "europa/upe", "level_1": 23, "days_prior": 35, "segment": "leisure", "bookings": 13.036666666666667}, {"source": "europa/upe", "level_1": 24, "days_prior": 42, "segment": "business", "bookings": 1.9766666666666666}, {"source": "europa/upe", "level_1": 25, "days_prior": 42, "segment": "leisure", "bookings": 17.25222222222222}, {"source": "europa/upe", "level_1": 26, "days_prior": 49, "segment": "business", "bookings": 0.7322222222222221}, {"source": "europa/upe", "level_1": 27, "days_prior": 49, "segment": "leisure", "bookings": 17.487777777777776}, {"source": "europa/upe", "level_1": 28, "days_prior": 56, "segment": "business", "bookings": 0.2188888888888889}, {"source": "europa/upe", "level_1": 29, "days_prior": 56, "segment": "leisure", "bookings": 10.46}, {"source": "europa/upe", "level_1": 30, "days_prior": 63, "segment": "business", "bookings": 0.2522222222222222}, {"source": "europa/upe", "level_1": 31, "days_prior": 63, "segment": "leisure", "bookings": 15.081111111111111}]}}, {"mode": "vega-lite"});
+</script></div></div>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  
+  
+  <div class="md-footer-meta md-typeset">
+    
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-footer-copyright__highlight">
+        &#169; Copyright 2026, PassengerSim LLC.
+        
+    </div>
+  
+    Created using
+    <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
+    8.2.3.
+     and
+    <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
+  
+</div>
+      
+    </div>
+    
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["content.action.view", "content.code.copy", "content.code.annotate", "navigation.tabs", "navigation.top", "navigation.tracking", "announce.dismiss"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": null}}</script>
+    
+      
+        <script src="../../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+    
+  </body>
+</html>

@@ -1,0 +1,42 @@
+LegBidPriceVectorTracer
+=======================
+
+.. currentmodule:: passengersim.callbacks.builtins
+
+.. autoclass:: LegBidPriceVectorTracer
+   :inherited-members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~LegBidPriceVectorTracer.__init__
+      ~LegBidPriceVectorTracer.attach
+      ~LegBidPriceVectorTracer.finalize
+      ~LegBidPriceVectorTracer.fresh
+      ~LegBidPriceVectorTracer.on_begin_sample
+      ~LegBidPriceVectorTracer.on_daily
+      ~LegBidPriceVectorTracer.on_end_sample
+      ~LegBidPriceVectorTracer.on_finalize_sample
+      ~LegBidPriceVectorTracer.on_initialize_sample
+      ~LegBidPriceVectorTracer.reset
+      ~LegBidPriceVectorTracer.setup
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~LegBidPriceVectorTracer.hook
+      ~LegBidPriceVectorTracer.name
+      ~LegBidPriceVectorTracer.options_model
+      ~LegBidPriceVectorTracer.options_version
+      ~LegBidPriceVectorTracer.skip_burn
+      ~LegBidPriceVectorTracer.bid_price_vectors
+   
+   

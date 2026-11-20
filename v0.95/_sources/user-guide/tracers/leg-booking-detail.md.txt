@@ -1,0 +1,73 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.2
+kernelspec:
+  display_name: pax (3.12.13)
+  language: python
+  name: python3
+mystnb:
+  execution_timeout: 1800
+---
+
+# Leg booking detail
+
+Record the cumulative seats sold for selected legs each day in every retained sample. Use this
+tracer when you want to inspect an individual sample or see the distribution across samples.
+
+## Collect the data
+
+Load the 3MKT demo and attach the tracer before running it:
+
+```{code-cell} ipython3
+import passengersim as pax
+from passengersim.callbacks.booking_detail import LegBookingDetailTracer
+
+cfg = pax.Config.from_yaml(pax.demo_network("3MKT"))
+cfg.simulation_controls.num_trials = 1
+cfg.simulation_controls.num_samples = 800
+cfg.simulation_controls.burn_samples = 50
+cfg.simulation_controls.show_progress_bar = False
+cfg.db = None
+cfg.outputs.reports.clear()
+cfg.outputs._write_no_files()
+
+with pax.Simulation(cfg) as sim:
+    LegBookingDetailTracer(leg_ids=[101, 111]).attach(sim)
+    summary = sim.run()
+table = summary.callback_data["leg_booking_detail"]
+```
+
+To enable the same tracer in YAML:
+
+```yaml
+callbacks:
+  leg_booking_detail:
+    parameters:
+      leg_ids: [101, 111]
+```
+
+## Read the results
+
+Rows identify the trial, sample, and days before departure. Columns are leg IDs. The optional
+`priority` (default 1) sets the timing of the daily observation.
+
+```{code-cell} ipython3
+table.head()
+```
+
+```{code-cell} ipython3
+summary.leg_booking_detail.xs(101, level="leg_id").head()
+```
+
+```{code-cell} ipython3
+summary.fig_leg_booking_detail_rake(leg_id=101)
+```
+
+The summary property reports the mean and the 10th, 25th, 50th, 75th, and 90th percentiles for each
+leg and day. Missing observations are skipped; all six statistics are missing when a leg has no
+observations that day. The rake chart shows the median and percentile bands. See the
+[leg visualization guide](../viz/legs.md) for a worked example.

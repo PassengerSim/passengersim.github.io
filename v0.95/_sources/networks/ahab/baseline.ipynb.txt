@@ -1,0 +1,418 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "5ae477a5",
+   "metadata": {},
+   "source": [
+    "# Ahab Baseline Network\n",
+    "\n",
+    "This page reviews the configuration of the Ahab network and runs a baseline simulation, with its\n",
+    "only carrier, Pequod, using revenue management system `E`. See the\n",
+    "{doc}`Ahab network overview <index>` for a description of this single-flight test network."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b1bff84e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import passengersim as pax\n",
+    "\n",
+    "pax.versions()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "dc66115a",
+   "metadata": {
+    "tags": [
+     "remove-cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "import plotly.io as pio\n",
+    "\n",
+    "pio.renderers.default = \"notebook_connected\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "40d8a401",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cfg = pax.Config.from_yaml(pax.demo_network(\"ahab/baseline\"))\n",
+    "\n",
+    "# MultiSimulation needs temporary storage rather than the baseline in-memory database.\n",
+    "cfg.db.filename = None\n",
+    "cfg.db.result_storage = \"temporary\""
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7cf51ce4",
+   "metadata": {},
+   "source": [
+    "## Route Map\n",
+    "\n",
+    "Pequod operates one voyage from Nantucket (ACK) to Fiji (NAN)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "89f05954",
+   "metadata": {
+    "tags": [
+     "remove-output"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "cfg.plotly_route_map()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "292903cb",
+   "metadata": {
+    "tags": [
+     "remove-input"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "import numpy as np\n",
+    "import plotly.graph_objects as go\n",
+    "\n",
+    "# Use configured airport coordinates when available.\n",
+    "places = cfg.dataframes.places.set_index(\"name\")\n",
+    "ack = tuple(places.loc[\"ACK\", [\"lon\", \"lat\"]])\n",
+    "nan = tuple(places.loc[\"NAN\", [\"lon\", \"lat\"]])\n",
+    "\n",
+    "# Approximate voyage coordinates, ordered as (longitude, latitude).\n",
+    "# Intermediate points control the path between the illustrated stops.\n",
+    "route = np.array(\n",
+    "    [\n",
+    "        ack,\n",
+    "        (-57, 35),  # North Atlantic\n",
+    "        (-42, 38),\n",
+    "        (-27, 38),  # Azores\n",
+    "        (-25, 16),  # Cape Verde\n",
+    "        (-29, -7),\n",
+    "        (-38, -28),\n",
+    "        (-52, -40),  # Off South America\n",
+    "        (-32, -39),\n",
+    "        (-5, -32),  # South Atlantic\n",
+    "        (10, -37),\n",
+    "        (20, -39),  # South of the Cape of Good Hope\n",
+    "        (38, -47),\n",
+    "        (55, -52),  # Southern Indian Ocean\n",
+    "        (75, -43),\n",
+    "        (90, -29),\n",
+    "        (103, -13),\n",
+    "        (105, -7),\n",
+    "        (105.8, -5.92),  # Sunda Strait\n",
+    "        (111, 7),\n",
+    "        (122, 23.2),  # Western Pacific\n",
+    "        (150, 36),  # East of Japan\n",
+    "        (163, 13),\n",
+    "        nan,\n",
+    "    ],\n",
+    "    dtype=float,\n",
+    ")\n",
+    "\n",
+    "# Preserve PassengerSim's projection, title styling, and margins.\n",
+    "fig = cfg.plotly_route_map(\n",
+    "    center_lon=45,\n",
+    "    center_lat=11,\n",
+    "    # height=550,\n",
+    "    title=\"Voyage of the Pequod\",\n",
+    ")\n",
+    "fig.data = ()\n",
+    "\n",
+    "fig.add_trace(\n",
+    "    go.Scattergeo(\n",
+    "        lon=route[:, 0],\n",
+    "        lat=route[:, 1],\n",
+    "        mode=\"lines\",\n",
+    "        line={\"color\": \"red\", \"width\": 2},\n",
+    "        hoverinfo=\"skip\",\n",
+    "    )\n",
+    ")\n",
+    "\n",
+    "fig.add_trace(\n",
+    "    go.Scattergeo(\n",
+    "        lon=[ack[0], nan[0]],\n",
+    "        lat=[ack[1], nan[1]],\n",
+    "        mode=\"markers+text\",\n",
+    "        text=[\"ACK\", \"NAN\"],\n",
+    "        textposition=[\"top left\", \"bottom right\"],\n",
+    "        marker={\n",
+    "            \"size\": 9,\n",
+    "            \"color\": \"white\",\n",
+    "            \"line\": {\"color\": \"red\", \"width\": 2},\n",
+    "        },\n",
+    "        hovertemplate=\"%{text}<extra></extra>\",\n",
+    "    )\n",
+    ")\n",
+    "\n",
+    "fig.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "782f1f57",
+   "metadata": {},
+   "source": [
+    "## Check Configuration"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5a10aa88",
+   "metadata": {},
+   "source": [
+    "### List of Markets\n",
+    "\n",
+    "There is one directional market, ACK–NAN. No return service is included."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "770149da",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cfg.dataframes.markets"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1883bd51",
+   "metadata": {},
+   "source": [
+    "### Fares\n",
+    "\n",
+    "The six fare classes range from \\$1,000 to \\$4,000. Lower fares carry advance-purchase requirements\n",
+    "and restrictions; these are configuration inputs, not simulation results."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9153fbce",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cfg.dataframes.fares"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cbe160d6",
+   "metadata": {},
+   "source": [
+    "### Demand\n",
+    "\n",
+    "Business and leisure travelers have different reference prices and booking curves. The base demands\n",
+    "total 100 passengers, matching the flight capacity, but realized demand and bookings vary across\n",
+    "samples."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c82b7257",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cfg.dataframes.demands"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "222d1075",
+   "metadata": {},
+   "source": [
+    "### Carrier Service Capacity\n",
+    "\n",
+    "The network contains one 100-seat flight operated by Pequod."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cb64c19b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cfg.dataframes.legs"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6548acad",
+   "metadata": {},
+   "source": [
+    "## Simulation Results\n",
+    "\n",
+    "We use the supplied baseline settings: one trial with 1,000 samples and a 100-sample burn-in. The\n",
+    "summaries below therefore cover 900 retained samples."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2ede3816",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "sim = pax.MultiSimulation(cfg)\n",
+    "out = sim.run()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "49a4abd9",
+   "metadata": {},
+   "source": [
+    "### Carrier Performance"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4ef60272",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.fig_carrier_revenues()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "39ca86d5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.fig_carrier_load_factors()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "98f5bbf7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.fig_carrier_rasm()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bc0890ef",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.fig_carrier_yields()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d94af36d",
+   "metadata": {},
+   "source": [
+    "### Fare Class Mix\n",
+    "\n",
+    "The fare class mix shows how Pequod's bookings are distributed across the six classes."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a2a881d2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.fig_fare_class_mix()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6441350b",
+   "metadata": {},
+   "source": [
+    "### Flight Load Factor\n",
+    "\n",
+    "With only one flight, this chart has one point. It shows the average load factor for the ACK–NAN leg\n",
+    "against its distance."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2a146150",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.fig_leg_load_v_distance(carrier=\"Pequod\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f599b492",
+   "metadata": {},
+   "source": [
+    "### Market Shares\n",
+    "\n",
+    "Pequod is the only carrier, so the market-share table is a baseline check rather than a comparison\n",
+    "of competitors. A single carrier does not imply that all demand books a seat."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d8dba5a0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "out.market_shares()"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "pax (3.12.13)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.13"
+  },
+  "mystnb": {
+   "execution_timeout": 1200
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

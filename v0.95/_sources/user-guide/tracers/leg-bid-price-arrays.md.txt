@@ -1,0 +1,113 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.2
+kernelspec:
+  display_name: pax (3.12.13)
+  language: python
+  name: python3
+mystnb:
+  execution_timeout: 1800
+---
+
+# Leg bid-price arrays
+
+See the entire bid-price schedule available at the beginning of a sample as an array. This array
+stores the bid price at each combination of seats sold and days before departure. The tracer
+averages these opening schedules across retained samples.
+
+This complete array may not be available, depending on the RM system a carrier uses; generally a
+DP-based algorithm solves for this entire array, while ProBP or SubPB algorithms only solve for the
+current bid price. You can see this in the example below, where leg 311 (on Brat, using the `U` RM
+system) has a complete array, while leg 211 (on Stroop, using the `P` RM system) only has one
+column's worth of data.
+
+To see changes made later in the sample, use the [daily vector tracer](leg-bid-price-vectors.md),
+which records the vector of active bid prices at each day, instead of the complete array of bid
+prices at the beginning of the sample. This will reveal a slightly different picture of the
+bid-price schedule, as the RM system may change the bid prices during the sample. The vector of bid
+prices actually used 3 days prior to departure (revealed by the
+[daily vector tracer](leg-bid-price-vectors.md)) may not be the same as the expected vector of bid
+prices 3 days prior to departure when that expectation is computed at the beginning of the sample
+(this tracer).
+
+See also the other [bid-price figures](../viz/bid-prices.md).
+
+## Collect the data
+
+Flights 211 and 311 in the Europa UPE demo uses bid prices. Flight 111 does not use bid prices; it
+can be included in the list of legs, but it will not contribute any observations.
+
+Attach the tracer before running the network:
+
+```{code-cell} ipython3
+import passengersim as pax
+from passengersim.tracers.bid_price import LegBidPriceArrayTracer
+
+cfg = pax.Config.from_yaml(pax.demo_network("europa/upe"))
+cfg.simulation_controls.num_trials = 3
+cfg.simulation_controls.num_samples = 300
+cfg.simulation_controls.burn_samples = 50
+cfg.simulation_controls.show_progress_bar = False
+cfg.db = None
+cfg.outputs.reports.clear()
+cfg.outputs._write_no_files()
+
+with pax.MultiSimulation(cfg) as sim:
+    LegBidPriceArrayTracer(leg_ids=[111, 211, 311]).attach(sim)
+    summary = sim.run()
+table = summary.callback_data["leg_bid_price_arrays"].sort_index(axis=1)
+```
+
+To enable the same tracer in YAML:
+
+```yaml
+callbacks:
+  leg_bid_price_arrays:
+    parameters:
+      leg_ids: [111, 211, 311]
+```
+
+## Read the results
+
+The table has one row per leg and seats-sold level, and one column per day before departure. In the
+table below, you can see that leg 211 has only one column of data, the rest are missing data.
+
+```{code-cell} ipython3
+table.head()
+```
+
+The bottom of the table shows leg 311, which has a complete array of bid prices.
+
+```{code-cell} ipython3
+table.tail()
+```
+
+Use a leg whose revenue-management system produces bid-price arrays. A leg without an array
+contributes no observations. To plot the mean prices as a heatmap, choose a collected leg:
+
+```{code-cell} ipython3
+from passengersim.tracers.bid_price import fig_leg_bid_price_array
+
+fig_leg_bid_price_array(summary, leg_id=311)
+```
+
+The same figures work for a leg with only one column of data, but the heatmap will be less
+interesting:
+
+```{code-cell} ipython3
+fig_leg_bid_price_array(summary, leg_id=211)
+```
+
+While there won't be an error from trying to collect a leg without bid prices, the resulting table
+won't include it and trying to plot a figure for it will fail.
+
+```{code-cell} ipython3
+try:
+    fig_leg_bid_price_array(summary, leg_id=111)
+except KeyError as e:
+    print(f"Leg 111 has no bid-price array: {e} ")
+```

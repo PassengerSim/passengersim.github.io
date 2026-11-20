@@ -1,0 +1,40 @@
+.. rst-class:: page_title_prefix
+
+    passengersim.callbacks.
+
+builtins
+========
+
+.. automodule:: passengersim.callbacks.builtins
+   :no-members:
+
+
+
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree: .
+   :template: autosummary/class.rst
+
+   LegBidPriceArrayTracer
+   LegBidPriceDetailTracer
+   LegBidPriceTracer
+   LegBidPriceVectorTracer
+   LegBookingDetailTracer
+   LegForecastTracer
+   PathBidPriceTracer
+   PathForecastTracer
+   SegmentationTracer
+
+
+
+
+
+
+
+
+

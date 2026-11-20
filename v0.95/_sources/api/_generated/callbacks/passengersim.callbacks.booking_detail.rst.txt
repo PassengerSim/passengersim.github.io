@@ -1,0 +1,44 @@
+.. rst-class:: page_title_prefix
+
+    passengersim.callbacks.
+
+booking\_detail
+===============
+
+.. automodule:: passengersim.callbacks.booking_detail
+   :no-members:
+
+
+
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree: .
+   :template: autosummary/class.rst
+
+   LegBookingDetailTracer
+   LegDetailTracer
+
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree: .
+
+   collect_leg_booking_detail
+   detail_table
+   fig_leg_booking_detail_rake
+   process_leg_booking_detail
+   summarize_leg_booking_detail
+
+
+
+
+

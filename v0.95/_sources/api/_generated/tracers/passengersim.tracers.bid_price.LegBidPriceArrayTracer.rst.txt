@@ -1,0 +1,42 @@
+LegBidPriceArrayTracer
+======================
+
+.. currentmodule:: passengersim.tracers.bid_price
+
+.. autoclass:: LegBidPriceArrayTracer
+   :inherited-members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~LegBidPriceArrayTracer.__init__
+      ~LegBidPriceArrayTracer.attach
+      ~LegBidPriceArrayTracer.finalize
+      ~LegBidPriceArrayTracer.fresh
+      ~LegBidPriceArrayTracer.on_begin_sample
+      ~LegBidPriceArrayTracer.on_daily
+      ~LegBidPriceArrayTracer.on_end_sample
+      ~LegBidPriceArrayTracer.on_finalize_sample
+      ~LegBidPriceArrayTracer.on_initialize_sample
+      ~LegBidPriceArrayTracer.reset
+      ~LegBidPriceArrayTracer.setup
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~LegBidPriceArrayTracer.hook
+      ~LegBidPriceArrayTracer.name
+      ~LegBidPriceArrayTracer.options_model
+      ~LegBidPriceArrayTracer.options_version
+      ~LegBidPriceArrayTracer.skip_burn
+      ~LegBidPriceArrayTracer.bid_price_arrays
+   
+   
